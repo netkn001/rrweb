@@ -19,8 +19,12 @@ import {
 import {
   EventBatchSchema,
   EventSchema,
+  EventType as ProtoEventType,
   FieldSchema,
   ListValueSchema,
+  MetaDataSchema,
+  MouseMoveDataSchema,
+  MouseMoveSource,
   ObjectValueSchema,
   ValueSchema,
   type Value,
@@ -129,6 +133,8 @@ describe('protobuf event batch codec', () => {
               attributes: {
                 class: 'host active',
                 'data-old': null,
+                disabled: true as unknown as string,
+                rr_scrollTop: 42 as unknown as string,
                 style: {
                   color: 'red',
                   display: ['flex', 'important'],
@@ -271,6 +277,7 @@ describe('protobuf event batch codec', () => {
         data: {
           source: IncrementalSource.StyleSheetRule,
           styleId: 99,
+          adds: [],
           replace: '.x { display: grid; }',
           replaceSync: '.y { display: block; }',
         },
@@ -286,6 +293,20 @@ describe('protobuf event batch codec', () => {
             property: 'background-color',
             value: 'rgb(0, 0, 0)',
             priority: 'important',
+          },
+        },
+      },
+      {
+        type: EventType.IncrementalSnapshot,
+        timestamp: 1700000000091,
+        data: {
+          source: IncrementalSource.StyleDeclaration,
+          id: 10,
+          index: [0],
+          set: {
+            property: 'color',
+            value: null,
+            priority: undefined,
           },
         },
       },
@@ -439,12 +460,66 @@ describe('protobuf event batch codec', () => {
     expect(decoded.baseTimestamp).toBe(1700000000000);
     expect(decoded.events).toEqual(events);
 
-    // Core typed events should not populate generic keys table when only custom/plugin/asset/canvas use keys.
     const rawBatch = fromBinary(EventBatchSchema, bytes);
-    const typedEvents = rawBatch.events.slice(0, 22);
     expect(
-      typedEvents.every((event) => event.payload.case !== 'genericData'),
+      rawBatch.events.every((event) => event.payload.case !== 'genericData'),
     ).toBe(true);
+  });
+
+  it('skips undefined attributes in FullSnapshot and Mutation without falling back to genericData', () => {
+    const events: eventWithTime[] = [
+      {
+        type: EventType.FullSnapshot,
+        timestamp: 1000,
+        data: {
+          initialOffset: { top: 0, left: 0 },
+          node: {
+            id: 1,
+            type: NodeType.Element,
+            tagName: 'div',
+            attributes: {
+              class: undefined as unknown as string,
+              rr_width: '100px',
+              rr_src: undefined as unknown as string,
+            },
+            childNodes: [],
+          },
+        },
+      },
+      {
+        type: EventType.IncrementalSnapshot,
+        timestamp: 1001,
+        data: {
+          source: IncrementalSource.Mutation,
+          texts: [],
+          removes: [],
+          adds: [],
+          attributes: [
+            {
+              id: 1,
+              attributes: {
+                _cssText: 'body { color: black; }',
+                disabled: true as unknown as string,
+                rel: undefined as unknown as string,
+              },
+            },
+          ],
+        },
+      },
+    ];
+
+    const bytes = encodeEventBatch({
+      sessionId: 'undefined-attrs',
+      sequence: 0,
+      events,
+    });
+    const rawBatch = fromBinary(EventBatchSchema, bytes);
+    expect(rawBatch.events[0].payload.case).toBe('fullSnapshotData');
+    expect(rawBatch.events[1].payload.case).toBe('mutationData');
+    expect(rawBatch.keys).toEqual([]);
+
+    const decoded = decodeEventBatch(bytes);
+    expect(decoded.events).toEqual(JSON.parse(JSON.stringify(events)));
   });
 
   it('handles deep DOM trees iteratively without hitting protobuf recursion limits', () => {
@@ -488,6 +563,37 @@ describe('protobuf event batch codec', () => {
     expect(decoded.events).toEqual(events);
   });
 
+  it('rolls back interned keys when a typed encode fails mid-way and falls back to genericData', () => {
+    const malformedCanvasEvent = {
+      type: EventType.IncrementalSnapshot,
+      timestamp: 2000,
+      data: {
+        source: IncrementalSource.CanvasMutation,
+        id: 1,
+        type: CanvasContext['2D'],
+        commands: [
+          { property: 'ok', args: [{ onlyTypedAttemptKey: 1 }] },
+          { property: 'bad', args: [], extraForbiddenKey: true },
+        ],
+      },
+    } as unknown as eventWithTime;
+
+    // A second valid event with no generic keys ensures we check exact key list
+    const bytes = encodeEventBatch({
+      sessionId: 'key-rollback',
+      sequence: 0,
+      events: [malformedCanvasEvent],
+    });
+    const rawBatch = fromBinary(EventBatchSchema, bytes);
+    expect(rawBatch.events[0].payload.case).toBe('genericData');
+    // Every key in batch.keys must actually appear in the fallback payload (no duplicates/orphans)
+    expect(new Set(rawBatch.keys).size).toBe(rawBatch.keys.length);
+    expect(rawBatch.keys[0]).toBe('source');
+
+    const decoded = decodeEventBatch(bytes);
+    expect(decoded.events).toEqual([malformedCanvasEvent]);
+  });
+
   it('falls back to genericData for unknown future EventType or explicit false node flags', () => {
     const unknownEvent = {
       type: 99,
@@ -526,6 +632,57 @@ describe('protobuf event batch codec', () => {
     expect(decoded.events).toEqual([unknownEvent, explicitFalseNodeEvent]);
   });
 
+  it('rejects mismatched eventType vs payload and invalid MouseMoveSource on decode', () => {
+    const mismatchedBatch = create(EventBatchSchema, {
+      version: PROTOBUF_BATCH_VERSION,
+      sessionId: 'mismatch',
+      sequence: 0,
+      baseTimestamp: BigInt(1000),
+      keys: [],
+      events: [
+        create(EventSchema, {
+          eventType: ProtoEventType.FULL_SNAPSHOT,
+          timestampDeltaMs: BigInt(0),
+          payload: {
+            case: 'metaData',
+            value: create(MetaDataSchema, {
+              href: 'https://example.com',
+              width: 100,
+              height: 100,
+            }),
+          },
+        }),
+      ],
+    });
+    expect(() =>
+      decodeEventBatch(toBinary(EventBatchSchema, mismatchedBatch)),
+    ).toThrow(/does not match metaData/i);
+
+    const invalidMouseSourceBatch = create(EventBatchSchema, {
+      version: PROTOBUF_BATCH_VERSION,
+      sessionId: 'bad-source',
+      sequence: 0,
+      baseTimestamp: BigInt(1000),
+      keys: [],
+      events: [
+        create(EventSchema, {
+          eventType: ProtoEventType.INCREMENTAL_SNAPSHOT,
+          timestampDeltaMs: BigInt(0),
+          payload: {
+            case: 'mouseMoveData',
+            value: create(MouseMoveDataSchema, {
+              source: MouseMoveSource.UNSPECIFIED,
+              positions: [],
+            }),
+          },
+        }),
+      ],
+    });
+    expect(() =>
+      decodeEventBatch(toBinary(EventBatchSchema, invalidMouseSourceBatch)),
+    ).toThrow(/invalid source/i);
+  });
+
   it('enforces a finite recursion limit on deeply nested generic payloads', () => {
     let value: Value = create(ValueSchema, {
       kind: { case: 'stringValue', value: 'bottom' },
@@ -548,7 +705,7 @@ describe('protobuf event batch codec', () => {
       keys: ['child'],
       events: [
         create(EventSchema, {
-          type: 99,
+          eventType: 99 as unknown as ProtoEventType,
           timestampDeltaMs: BigInt(0),
           payload: { case: 'genericData', value },
         }),
@@ -576,7 +733,7 @@ describe('protobuf event batch codec', () => {
       keys: [],
       events: [
         create(EventSchema, {
-          type: 99,
+          eventType: 99 as unknown as ProtoEventType,
           timestampDeltaMs: BigInt(0),
           payload: { case: 'genericData', value: listValue },
         }),

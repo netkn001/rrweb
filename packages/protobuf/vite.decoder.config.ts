@@ -1,14 +1,12 @@
-import path from 'path';
+import path from 'node:path';
 import { defineConfig } from 'vite';
-import { minifyAndUMDPlugin } from '../../vite.config.default';
 
 export default defineConfig({
   build: {
     lib: {
       entry: {
-        'protobuf-decoder': path.resolve(__dirname, 'src/decoder.ts'),
+        'protobuf-decoder': path.resolve(import.meta.dirname, 'src/decoder.ts'),
       },
-      name: 'rrwebProtobufDecoder',
       formats: ['es', 'cjs'],
       fileName: (format, entryName) =>
         `${entryName}.${format === 'es' ? 'js' : 'cjs'}`,
@@ -17,10 +15,4 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: true,
   },
-  plugins: [
-    minifyAndUMDPlugin({
-      name: 'rrwebProtobufDecoder',
-      outDir: 'dist/decoder',
-    }),
-  ],
 });

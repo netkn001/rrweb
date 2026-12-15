@@ -1,12 +1,18 @@
 import { create, fromBinary, toBinary } from '@bufbuild/protobuf';
 import type { eventWithTime } from '@rrweb/types';
-import { EventBatchSchema, EventSchema, type Event } from './gen/rrweb_pb';
+import {
+  EventBatchSchema,
+  EventSchema,
+  type Event,
+  type EventType as ProtoEventType,
+} from './gen/rrweb_pb';
 import { decodeTypedPayload, tryEncodeTypedPayload } from './typed-codec';
 import {
   createValueEncodingContext,
   decodeValue,
   encodeValue,
   OMIT,
+  rollbackValueEncodingContext,
 } from './value-codec';
 
 export const PROTOBUF_BATCH_VERSION = 1;
@@ -51,18 +57,20 @@ export function encodeEventBatch(input: EventBatchInput): Uint8Array {
     if (
       !Number.isInteger(event.type) ||
       event.type < 0 ||
-      event.type > 0xffffffff
+      event.type > 0x7fffffff
     ) {
-      throw new RangeError('event type must fit in a protobuf uint32');
+      throw new RangeError('event type must fit in a non-negative int32 enum');
     }
     if (event.delay !== undefined && !Number.isFinite(event.delay)) {
       throw new RangeError('event delay must be finite');
     }
 
+    const savedKeyCount = context.keys.length;
     let payload: Event['payload'] = tryEncodeTypedPayload(event, context) ?? {
       case: undefined,
     };
     if (payload.case === undefined) {
+      rollbackValueEncodingContext(context, savedKeyCount);
       const genericData = encodeValue(event.data, context, false);
       if (genericData === OMIT) {
         throw new TypeError('event data is not protobuf-serializable');
@@ -73,7 +81,7 @@ export function encodeEventBatch(input: EventBatchInput): Uint8Array {
     const timestampDelta = event.timestamp - baseTimestamp;
     validateSafeInteger(timestampDelta, 'event timestamp delta');
     return create(EventSchema, {
-      type: event.type,
+      eventType: event.type as unknown as ProtoEventType,
       timestampDeltaMs: BigInt(timestampDelta),
       delay: event.delay,
       payload,
@@ -119,14 +127,14 @@ export function decodeEventBatch(bytes: Uint8Array): DecodedEventBatch {
     } else if (event.payload.case === undefined) {
       throw new Error('decoded protobuf event is missing data');
     } else {
-      data = decodeTypedPayload(event.payload, batch.keys);
+      data = decodeTypedPayload(event.eventType, event.payload, batch.keys);
     }
 
     const decoded = {
-      type: event.type,
+      type: event.eventType as number,
       timestamp,
       data,
-    } as eventWithTime;
+    } as unknown as eventWithTime;
     if (event.delay !== undefined) {
       decoded.delay = event.delay;
     }

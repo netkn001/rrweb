@@ -140,7 +140,41 @@ describe('protobuf frame and stream encoder', () => {
     expect(encoder.sequence).toBe(1);
   });
 
-  it('rejects tampered frame headers and supports explicit zlib frames', () => {
+  it('enforces maxDecompressedBytes and Adler-32 checksum on compressed frames', () => {
+    const bombPayload = new Uint8Array(256 * 1024);
+    const bombFrame = encodeEventFrame({
+      sequence: 0,
+      eventCount: 1,
+      containsFullSnapshot: false,
+      compression: 'zlib',
+      payload: bombPayload,
+    });
+    expect(inspectEventFrame(bombFrame).payload.byteLength).toBeLessThan(2048);
+    expect(() =>
+      decodeEventFrame(bombFrame, { maxDecompressedBytes: 1024 }),
+    ).toThrow(/maxDecompressedBytes/i);
+
+    // Tamper with Adler-32 checksum (final byte) on a valid compressed frame
+    const emitted: Uint8Array[] = [];
+    const encoder = createEventStreamEncoder({
+      sessionId: 'checksum',
+      compression: 'zlib',
+      emit: (frame) => emitted.push(frame),
+    });
+    encoder.add({ type: EventType.Load, timestamp: 1000, data: {} });
+    encoder.flush();
+    expect(decodeEventFrame(emitted[0]).events).toHaveLength(1);
+
+    const corruptedChecksum = emitted[0].slice();
+    corruptedChecksum[corruptedChecksum.byteLength - 1] ^= 0xff;
+    expect(() => decodeEventFrame(corruptedChecksum)).toThrow(/checksum/i);
+
+    const corruptedHeader = emitted[0].slice();
+    corruptedHeader[RRWEB_EVENT_FRAME_HEADER_BYTES] = 0x00;
+    expect(() => decodeEventFrame(corruptedHeader)).toThrow(/zlib header/i);
+  });
+
+  it('rejects tampered frame headers', () => {
     const frame = encodeEventFrame({
       sequence: 3,
       eventCount: 1,

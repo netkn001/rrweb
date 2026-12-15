@@ -31,11 +31,13 @@ import {
   MetaDataSchema,
   MouseInteractionDataSchema,
   MouseMoveDataSchema,
+  MouseMoveSource,
   MousePositionSchema,
   MutationAttributeSchema,
   MutationDataSchema,
   NestedRuleIndexSchema,
   NodeAttributeSchema,
+  NodeFlag,
   NullValue,
   PluginDataSchema,
   RemovedNodeMutationSchema,
@@ -55,9 +57,15 @@ import {
   TextMutationSchema,
   TimelineMarkerAnnotationSchema,
   ViewportResizeDataSchema,
+  type CanvasContextType,
   type Event,
+  type EventType as ProtoEventType,
   type FlatNodeTree,
+  type MediaInteractionType,
+  type MouseInteractionType,
   type NodeAttribute,
+  type NodeType as ProtoNodeType,
+  type PointerType,
   type SerializedNode as ProtobufSerializedNode,
   type StyleSheetAddRule,
   type StyleSheetDeleteRule,
@@ -71,24 +79,22 @@ import {
   type ValueEncodingContext,
 } from './value-codec';
 
-const NODE_FLAG_SVG = 1 << 0;
-const NODE_FLAG_BLOCKED = 1 << 1;
-const NODE_FLAG_CUSTOM = 1 << 2;
-const NODE_FLAG_STYLE_TEXT = 1 << 3;
-const NODE_FLAG_SHADOW_HOST = 1 << 4;
-const NODE_FLAG_SHADOW = 1 << 5;
-
 const INT32_MIN = -0x80000000;
 const INT32_MAX = 0x7fffffff;
-const UINT32_MAX = 0xffffffff;
+
+const VALID_MOUSE_MOVE_SOURCES = new Set<number>([
+  MouseMoveSource.MOUSE_MOVE,
+  MouseMoveSource.TOUCH_MOVE,
+  MouseMoveSource.DRAG,
+]);
 
 type EventPayload = Event['payload'];
 type UnknownRecord = Record<string, unknown>;
 
 /**
  * Encode all known rrweb events into strongly typed protobuf payloads.
- * Returns undefined only for unknown event shapes so the caller can fall back
- * to the generic compatibility Value representation without losing data.
+ * Returns undefined only for unknown event shapes so the caller can roll back
+ * keys and fall back to the generic Value representation without losing data.
  */
 export function tryEncodeTypedPayload(
   event: eventWithTime,
@@ -135,9 +141,12 @@ export function tryEncodeTypedPayload(
 }
 
 export function decodeTypedPayload(
+  eventType: ProtoEventType,
   payload: EventPayload,
   keys: readonly string[],
 ): unknown {
+  assertEventTypeMatchesPayload(eventType, payload.case);
+
   switch (payload.case) {
     case 'emptyData':
       return {};
@@ -161,7 +170,12 @@ export function decodeTypedPayload(
     }
     case 'mutationData':
       return decodeMutation(payload.value);
-    case 'mouseMoveData':
+    case 'mouseMoveData': {
+      if (!VALID_MOUSE_MOVE_SOURCES.has(payload.value.source)) {
+        throw new Error(
+          `decoded mouseMoveData has invalid source ${payload.value.source}`,
+        );
+      }
       return {
         source: payload.value.source,
         positions: payload.value.positions.map((position) => ({
@@ -171,6 +185,7 @@ export function decodeTypedPayload(
           timeOffset: position.timeOffset,
         })),
       };
+    }
     case 'mouseInteractionData': {
       const data: UnknownRecord = {
         source: IncrementalSource.MouseInteraction,
@@ -288,6 +303,88 @@ export function decodeTypedPayload(
   }
 }
 
+function assertEventTypeMatchesPayload(
+  eventType: ProtoEventType,
+  payloadCase: EventPayload['case'],
+): void {
+  const rawType = eventType as number;
+  switch (payloadCase) {
+    case 'emptyData':
+      if (
+        rawType !== EventType.DomContentLoaded &&
+        rawType !== EventType.Load
+      ) {
+        throw new Error(
+          `eventType ${rawType} does not match emptyData payload`,
+        );
+      }
+      return;
+    case 'metaData':
+      if (rawType !== EventType.Meta) {
+        throw new Error(`eventType ${rawType} does not match metaData payload`);
+      }
+      return;
+    case 'fullSnapshotData':
+      if (rawType !== EventType.FullSnapshot) {
+        throw new Error(
+          `eventType ${rawType} does not match fullSnapshotData payload`,
+        );
+      }
+      return;
+    case 'mutationData':
+    case 'mouseMoveData':
+    case 'mouseInteractionData':
+    case 'scrollData':
+    case 'viewportResizeData':
+    case 'inputData':
+    case 'mediaInteractionData':
+    case 'styleSheetRuleData':
+    case 'styleDeclarationData':
+    case 'adoptedStyleSheetData':
+    case 'fontData':
+    case 'selectionData':
+    case 'customElementData':
+    case 'canvasMutationData':
+      if (rawType !== EventType.IncrementalSnapshot) {
+        throw new Error(
+          `eventType ${rawType} does not match ${payloadCase} payload`,
+        );
+      }
+      return;
+    case 'annotationData':
+      if (rawType !== EventType.Annotation) {
+        throw new Error(
+          `eventType ${rawType} does not match annotationData payload`,
+        );
+      }
+      return;
+    case 'customData':
+      if (rawType !== EventType.Custom) {
+        throw new Error(
+          `eventType ${rawType} does not match customData payload`,
+        );
+      }
+      return;
+    case 'pluginData':
+      if (rawType !== EventType.Plugin) {
+        throw new Error(
+          `eventType ${rawType} does not match pluginData payload`,
+        );
+      }
+      return;
+    case 'assetData':
+      if (rawType !== EventType.Asset) {
+        throw new Error(
+          `eventType ${rawType} does not match assetData payload`,
+        );
+      }
+      return;
+    case 'genericData':
+    case undefined:
+      return;
+  }
+}
+
 function encodeFullSnapshot(data: UnknownRecord): EventPayload {
   requireOnlyKeys(data, ['node', 'initialOffset']);
   const initialOffset = asRecord(data.initialOffset);
@@ -306,7 +403,7 @@ function encodeIncremental(
   data: UnknownRecord,
   context: ValueEncodingContext,
 ): EventPayload | undefined {
-  const source = requireUnsignedInteger(data.source);
+  const source = requireEnumInt32(data.source);
   switch (source) {
     case IncrementalSource.Mutation:
       return encodeMutation(data);
@@ -326,7 +423,10 @@ function encodeIncremental(
       });
       return {
         case: 'mouseMoveData',
-        value: create(MouseMoveDataSchema, { source, positions }),
+        value: create(MouseMoveDataSchema, {
+          source: source as unknown as MouseMoveSource,
+          positions,
+        }),
       };
     }
     case IncrementalSource.MouseInteraction: {
@@ -334,14 +434,16 @@ function encodeIncremental(
       return {
         case: 'mouseInteractionData',
         value: create(MouseInteractionDataSchema, {
-          interactionType: requireUnsignedInteger(data.type),
+          interactionType: requireEnumInt32(
+            data.type,
+          ) as unknown as MouseInteractionType,
           id: requireSignedInt32(data.id),
           x: data.x === undefined ? undefined : requireFiniteNumber(data.x),
           y: data.y === undefined ? undefined : requireFiniteNumber(data.y),
           pointerType:
             data.pointerType === undefined
               ? undefined
-              : requireUnsignedInteger(data.pointerType),
+              : (requireEnumInt32(data.pointerType) as unknown as PointerType),
         }),
       };
     }
@@ -398,7 +500,9 @@ function encodeIncremental(
       return {
         case: 'mediaInteractionData',
         value: create(MediaInteractionDataSchema, {
-          interactionType: requireUnsignedInteger(data.type),
+          interactionType: requireEnumInt32(
+            data.type,
+          ) as unknown as MediaInteractionType,
           id: requireSignedInt32(data.id),
           currentTime:
             data.currentTime === undefined
@@ -690,23 +794,23 @@ function encodeStyleSheetRule(data: UnknownRecord): EventPayload {
     'replace',
     'replaceSync',
   ]);
-  const adds =
-    data.adds === undefined
-      ? []
-      : requireArray(data.adds).map((item) => encodeStyleSheetAddRule(item));
-  const removes =
-    data.removes === undefined
-      ? []
-      : requireArray(data.removes).map((item) => {
-          const remove = asRecord(item);
-          requireOnlyKeys(remove, ['index']);
-          if (remove.index === undefined) {
-            throw new TypeError('styleSheet delete rule requires index');
-          }
-          return create(StyleSheetDeleteRuleSchema, {
-            index: encodeRuleIndex(remove.index),
-          });
+  const hasAdds = data.adds !== undefined;
+  const adds = hasAdds
+    ? requireArray(data.adds).map((item) => encodeStyleSheetAddRule(item))
+    : [];
+  const hasRemoves = data.removes !== undefined;
+  const removes = hasRemoves
+    ? requireArray(data.removes).map((item) => {
+        const remove = asRecord(item);
+        requireOnlyKeys(remove, ['index']);
+        if (remove.index === undefined) {
+          throw new TypeError('styleSheet delete rule requires index');
+        }
+        return create(StyleSheetDeleteRuleSchema, {
+          index: encodeRuleIndex(remove.index),
         });
+      })
+    : [];
 
   return {
     case: 'styleSheetRuleData',
@@ -716,7 +820,9 @@ function encodeStyleSheetRule(data: UnknownRecord): EventPayload {
         data.styleId === undefined
           ? undefined
           : requireSignedInt32(data.styleId),
+      hasAdds,
       adds,
+      hasRemoves,
       removes,
       replace:
         data.replace === undefined ? undefined : requireString(data.replace),
@@ -731,7 +837,9 @@ function encodeStyleSheetRule(data: UnknownRecord): EventPayload {
 function decodeStyleSheetRule(data: {
   id?: number;
   styleId?: number;
+  hasAdds: boolean;
   adds: StyleSheetAddRule[];
+  hasRemoves: boolean;
   removes: StyleSheetDeleteRule[];
   replace?: string;
   replaceSync?: string;
@@ -741,10 +849,10 @@ function decodeStyleSheetRule(data: {
   };
   if (data.id !== undefined) result.id = data.id;
   if (data.styleId !== undefined) result.styleId = data.styleId;
-  if (data.adds.length > 0) {
+  if (data.hasAdds || data.adds.length > 0) {
     result.adds = data.adds.map(decodeStyleSheetAddRule);
   }
-  if (data.removes.length > 0) {
+  if (data.hasRemoves || data.removes.length > 0) {
     result.removes = data.removes.map((remove) => ({
       index: decodeRequiredRuleIndex(remove.index),
     }));
@@ -823,10 +931,15 @@ function encodeStyleDeclaration(data: UnknownRecord): EventPayload {
   if (data.set !== undefined) {
     const rawSet = asRecord(data.set);
     requireOnlyKeys(rawSet, ['property', 'value', 'priority']);
-    const value =
-      rawSet.value === null
-        ? { case: 'nullValue' as const, value: NullValue.UNSPECIFIED }
-        : { case: 'stringValue' as const, value: requireString(rawSet.value) };
+    let value;
+    if (rawSet.value === null) {
+      value = { case: 'nullValue' as const, value: NullValue.UNSPECIFIED };
+    } else if (rawSet.value !== undefined) {
+      value = {
+        case: 'stringValue' as const,
+        value: requireString(rawSet.value),
+      };
+    }
     set = create(StyleDeclarationSetSchema, {
       property: requireString(rawSet.property),
       value,
@@ -882,14 +995,19 @@ function decodeStyleDeclaration(data: {
   if (data.id !== undefined) result.id = data.id;
   if (data.styleId !== undefined) result.styleId = data.styleId;
   if (data.set) {
-    if (data.set.value.case === undefined) {
-      throw new Error('decoded style declaration set is missing value');
-    }
-    result.set = {
+    const set: UnknownRecord = {
       property: data.set.property,
-      value: data.set.value.case === 'nullValue' ? null : data.set.value.value,
-      priority: data.set.priority,
+      value:
+        data.set.value.case === 'nullValue'
+          ? null
+          : data.set.value.case === 'stringValue'
+          ? data.set.value.value
+          : undefined,
     };
+    if (data.set.priority !== undefined) {
+      set.priority = data.set.priority;
+    }
+    result.set = set;
   }
   if (data.remove) {
     result.remove = { property: data.remove.property };
@@ -935,7 +1053,7 @@ function decodeAdoptedStyleSheet(data: {
     id: data.id,
     styleIds: [...data.styleIds],
   };
-  if (data.hasStyles) {
+  if (data.hasStyles || data.styles.length > 0) {
     result.styles = data.styles.map((style) => ({
       styleId: style.styleId,
       rules: style.rules.map(decodeStyleSheetAddRule),
@@ -1002,7 +1120,9 @@ function encodeCanvasMutation(
   context: ValueEncodingContext,
 ): EventPayload {
   const id = requireSignedInt32(data.id);
-  const canvasContext = requireUnsignedInteger(data.type);
+  const canvasContext = requireEnumInt32(
+    data.type,
+  ) as unknown as CanvasContextType;
 
   if ('commands' in data && data.commands !== undefined) {
     requireOnlyKeys(data, ['source', 'id', 'type', 'commands']);
@@ -1065,7 +1185,7 @@ function encodeCanvasCommand(
 function decodeCanvasMutation(
   data: {
     id: number;
-    canvasContext: number;
+    canvasContext: CanvasContextType;
     batched: boolean;
     commands: Array<{
       property: string;
@@ -1144,26 +1264,33 @@ function encodeMutation(data: UnknownRecord): EventPayload {
     const mutation = asRecord(rawMutation);
     requireOnlyKeys(mutation, ['id', 'attributes']);
     const values = asRecord(mutation.attributes);
+    const encodedAttributes = [];
+    for (const name of Object.keys(values)) {
+      const rawValue = values[name];
+      if (rawValue === undefined) continue;
+      let value;
+      if (rawValue === null) {
+        value = {
+          case: 'nullValue' as const,
+          value: NullValue.UNSPECIFIED,
+        };
+      } else if (typeof rawValue === 'string') {
+        value = { case: 'stringValue' as const, value: rawValue };
+      } else if (typeof rawValue === 'number' && Number.isFinite(rawValue)) {
+        value = { case: 'numberValue' as const, value: rawValue };
+      } else if (typeof rawValue === 'boolean') {
+        value = { case: 'booleanValue' as const, value: rawValue };
+      } else {
+        value = {
+          case: 'styleObject' as const,
+          value: encodeStyleObject(rawValue),
+        };
+      }
+      encodedAttributes.push(create(MutationAttributeSchema, { name, value }));
+    }
     return create(AttributeMutationSchema, {
       id: requireSignedInt32(mutation.id),
-      attributes: Object.keys(values).map((name) => {
-        const rawValue = values[name];
-        let value;
-        if (rawValue === null) {
-          value = {
-            case: 'nullValue' as const,
-            value: NullValue.UNSPECIFIED,
-          };
-        } else if (typeof rawValue === 'string') {
-          value = { case: 'stringValue' as const, value: rawValue };
-        } else {
-          value = {
-            case: 'styleObject' as const,
-            value: encodeStyleObject(rawValue),
-          };
-        }
-        return create(MutationAttributeSchema, { name, value });
-      }),
+      attributes: encodedAttributes,
     });
   });
 
@@ -1242,6 +1369,8 @@ function decodeMutation(data: {
       name: string;
       value:
         | { case: 'stringValue'; value: string }
+        | { case: 'numberValue'; value: number }
+        | { case: 'booleanValue'; value: boolean }
         | { case: 'styleObject'; value: { properties: unknown[] } }
         | { case: 'nullValue'; value: NullValue }
         | { case: undefined; value?: undefined };
@@ -1286,6 +1415,8 @@ function decodeMutation(data: {
             value = null;
             break;
           case 'stringValue':
+          case 'numberValue':
+          case 'booleanValue':
             value = attribute.value.value;
             break;
           case 'styleObject':
@@ -1406,8 +1537,8 @@ function encodeFlatNodeTree(input: unknown): FlatNodeTree {
   while (pending.length > 0) {
     const rawNode = pending.pop();
     const node = asRecord(rawNode);
-    const type = requireUnsignedInteger(node.type);
-    const children = nodeChildren(node, type);
+    const nodeType = requireEnumInt32(node.type);
+    const children = nodeChildren(node, nodeType);
     for (let index = children.length - 1; index >= 0; index -= 1) {
       pending.push(children[index]);
     }
@@ -1422,19 +1553,20 @@ function encodeFlatNodeTree(input: unknown): FlatNodeTree {
       );
     }
 
-    let flags = 0;
-    if (node.isSVG === true) flags |= NODE_FLAG_SVG;
-    if (node.needBlock === true) flags |= NODE_FLAG_BLOCKED;
-    if (node.isCustom === true) flags |= NODE_FLAG_CUSTOM;
-    if (node.isStyle === true) flags |= NODE_FLAG_STYLE_TEXT;
-    if (node.isShadowHost === true) flags |= NODE_FLAG_SHADOW_HOST;
-    if (node.isShadow === true) flags |= NODE_FLAG_SHADOW;
+    let flags = NodeFlag.NONE;
+    if (node.isSVG === true) flags |= NodeFlag.SVG;
+    if (node.needBlock === true) flags |= NodeFlag.BLOCKED;
+    if (node.isCustom === true) flags |= NodeFlag.CUSTOM;
+    if (node.isStyle === true) flags |= NodeFlag.STYLE_TEXT;
+    if (node.isShadowHost === true) flags |= NodeFlag.SHADOW_HOST;
+    if (node.isShadow === true) flags |= NodeFlag.SHADOW;
 
-    let attributes: NodeAttribute[] = [];
-    if (type === NodeType.Element) {
+    const attributes: NodeAttribute[] = [];
+    if (nodeType === NodeType.Element) {
       const rawAttributes = asRecord(node.attributes);
-      attributes = Object.keys(rawAttributes).map((name) => {
+      for (const name of Object.keys(rawAttributes)) {
         const rawValue = rawAttributes[name];
+        if (rawValue === undefined) continue;
         let value;
         if (rawValue === null) {
           value = {
@@ -1450,14 +1582,14 @@ function encodeFlatNodeTree(input: unknown): FlatNodeTree {
         } else {
           throw new TypeError('unsupported serialized node attribute value');
         }
-        return create(NodeAttributeSchema, { name, value });
-      });
+        attributes.push(create(NodeAttributeSchema, { name, value }));
+      }
     }
 
     nodes.push(
       create(SerializedNodeSchema, {
         id: requireSignedInt32(node.id),
-        type,
+        nodeType: nodeType as unknown as ProtoNodeType,
         rootId:
           node.rootId === undefined
             ? undefined
@@ -1566,17 +1698,18 @@ function decodeFlatNodeTree(tree: FlatNodeTree): serializedNodeWithId {
 }
 
 function decodeNode(encoded: ProtobufSerializedNode): serializedNodeWithId {
+  const rawNodeType = encoded.nodeType as number;
   let node: UnknownRecord;
-  switch (encoded.type) {
+  switch (rawNodeType) {
     case NodeType.Document:
-      node = { type: encoded.type, childNodes: [] };
+      node = { type: rawNodeType, childNodes: [] };
       if (encoded.compatMode !== undefined) {
         node.compatMode = encoded.compatMode;
       }
       break;
     case NodeType.DocumentType:
       node = {
-        type: encoded.type,
+        type: rawNodeType,
         name: encoded.name,
         publicId: encoded.publicId,
         systemId: encoded.systemId,
@@ -1603,38 +1736,38 @@ function decodeNode(encoded: ProtobufSerializedNode): serializedNodeWithId {
         defineEnumerable(attributes, attribute.name, value);
       }
       node = {
-        type: encoded.type,
+        type: rawNodeType,
         tagName: encoded.tagName,
         attributes,
         childNodes: [],
       };
-      if (encoded.flags & NODE_FLAG_SVG) node.isSVG = true;
-      if (encoded.flags & NODE_FLAG_BLOCKED) node.needBlock = true;
-      if (encoded.flags & NODE_FLAG_CUSTOM) node.isCustom = true;
+      if (encoded.flags & NodeFlag.SVG) node.isSVG = true;
+      if (encoded.flags & NodeFlag.BLOCKED) node.needBlock = true;
+      if (encoded.flags & NodeFlag.CUSTOM) node.isCustom = true;
       break;
     }
     case NodeType.Text:
       node = {
-        type: encoded.type,
+        type: rawNodeType,
         textContent: encoded.textContent,
       };
-      if (encoded.flags & NODE_FLAG_STYLE_TEXT) node.isStyle = true;
+      if (encoded.flags & NodeFlag.STYLE_TEXT) node.isStyle = true;
       break;
     case NodeType.CDATA:
     case NodeType.Comment:
       node = {
-        type: encoded.type,
+        type: rawNodeType,
         textContent: encoded.textContent,
       };
       break;
     default:
-      throw new Error(`decoded unknown node type ${encoded.type}`);
+      throw new Error(`decoded unknown node type ${rawNodeType}`);
   }
 
   node.id = encoded.id;
   if (encoded.rootId !== undefined) node.rootId = encoded.rootId;
-  if (encoded.flags & NODE_FLAG_SHADOW_HOST) node.isShadowHost = true;
-  if (encoded.flags & NODE_FLAG_SHADOW) node.isShadow = true;
+  if (encoded.flags & NodeFlag.SHADOW_HOST) node.isShadowHost = true;
+  if (encoded.flags & NodeFlag.SHADOW) node.isShadow = true;
   return node as serializedNodeWithId;
 }
 
@@ -1700,14 +1833,14 @@ function requireSignedInt32(value: unknown): number {
   return value;
 }
 
-function requireUnsignedInteger(value: unknown): number {
+function requireEnumInt32(value: unknown): number {
   if (
     typeof value !== 'number' ||
     !Number.isInteger(value) ||
     value < 0 ||
-    value > UINT32_MAX
+    value > INT32_MAX
   ) {
-    throw new RangeError('expected unsigned 32-bit integer');
+    throw new RangeError('expected non-negative 32-bit enum integer');
   }
   return value;
 }

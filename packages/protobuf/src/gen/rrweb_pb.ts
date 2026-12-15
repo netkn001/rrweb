@@ -17,7 +17,7 @@ import type { Message } from '@bufbuild/protobuf';
 export const file_rrweb: GenFile =
   /*@__PURE__*/
   fileDesc(
-    'CgtycndlYi5wcm90bxIRcnJ3ZWIucHJvdG9idWYudjEikwEKCkV2ZW50QmF0Y2gSDwoHdmVyc2lvbhgBIAEoDRISCgpzZXNzaW9uX2lkGAIgASgJEhAKCHNlcXVlbmNlGAMgASgNEhYKDmJhc2VfdGltZXN0YW1wGAQgASgDEgwKBGtleXMYBSADKAkSKAoGZXZlbnRzGAYgAygLMhgucnJ3ZWIucHJvdG9idWYudjEuRXZlbnQirAsKBUV2ZW50EgwKBHR5cGUYASABKA0SGgoSdGltZXN0YW1wX2RlbHRhX21zGAIgASgSEhIKBWRlbGF5GAMgASgBSAGIAQESMAoMZ2VuZXJpY19kYXRhGAQgASgLMhgucnJ3ZWIucHJvdG9idWYudjEuVmFsdWVIABIyCgplbXB0eV9kYXRhGAUgASgLMhwucnJ3ZWIucHJvdG9idWYudjEuRW1wdHlEYXRhSAASMAoJbWV0YV9kYXRhGAYgASgLMhsucnJ3ZWIucHJvdG9idWYudjEuTWV0YURhdGFIABJBChJmdWxsX3NuYXBzaG90X2RhdGEYByABKAsyIy5ycndlYi5wcm90b2J1Zi52MS5GdWxsU25hcHNob3REYXRhSAASOAoNbXV0YXRpb25fZGF0YRgIIAEoCzIfLnJyd2ViLnByb3RvYnVmLnYxLk11dGF0aW9uRGF0YUgAEjsKD21vdXNlX21vdmVfZGF0YRgJIAEoCzIgLnJyd2ViLnByb3RvYnVmLnYxLk1vdXNlTW92ZURhdGFIABJJChZtb3VzZV9pbnRlcmFjdGlvbl9kYXRhGAogASgLMicucnJ3ZWIucHJvdG9idWYudjEuTW91c2VJbnRlcmFjdGlvbkRhdGFIABI0CgtzY3JvbGxfZGF0YRgLIAEoCzIdLnJyd2ViLnByb3RvYnVmLnYxLlNjcm9sbERhdGFIABJFChR2aWV3cG9ydF9yZXNpemVfZGF0YRgMIAEoCzIlLnJyd2ViLnByb3RvYnVmLnYxLlZpZXdwb3J0UmVzaXplRGF0YUgAEjIKCmlucHV0X2RhdGEYDSABKAsyHC5ycndlYi5wcm90b2J1Zi52MS5JbnB1dERhdGFIABJJChZtZWRpYV9pbnRlcmFjdGlvbl9kYXRhGA4gASgLMicucnJ3ZWIucHJvdG9idWYudjEuTWVkaWFJbnRlcmFjdGlvbkRhdGFIABJGChVzdHlsZV9zaGVldF9ydWxlX2RhdGEYDyABKAsyJS5ycndlYi5wcm90b2J1Zi52MS5TdHlsZVNoZWV0UnVsZURhdGFIABJJChZzdHlsZV9kZWNsYXJhdGlvbl9kYXRhGBAgASgLMicucnJ3ZWIucHJvdG9idWYudjEuU3R5bGVEZWNsYXJhdGlvbkRhdGFIABJMChhhZG9wdGVkX3N0eWxlX3NoZWV0X2RhdGEYESABKAsyKC5ycndlYi5wcm90b2J1Zi52MS5BZG9wdGVkU3R5bGVTaGVldERhdGFIABIwCglmb250X2RhdGEYEiABKAsyGy5ycndlYi5wcm90b2J1Zi52MS5Gb250RGF0YUgAEjoKDnNlbGVjdGlvbl9kYXRhGBMgASgLMiAucnJ3ZWIucHJvdG9idWYudjEuU2VsZWN0aW9uRGF0YUgAEkMKE2N1c3RvbV9lbGVtZW50X2RhdGEYFCABKAsyJC5ycndlYi5wcm90b2J1Zi52MS5DdXN0b21FbGVtZW50RGF0YUgAEkUKFGNhbnZhc19tdXRhdGlvbl9kYXRhGBUgASgLMiUucnJ3ZWIucHJvdG9idWYudjEuQ2FudmFzTXV0YXRpb25EYXRhSAASPAoPYW5ub3RhdGlvbl9kYXRhGBYgASgLMiEucnJ3ZWIucHJvdG9idWYudjEuQW5ub3RhdGlvbkRhdGFIABI0CgtjdXN0b21fZGF0YRgXIAEoCzIdLnJyd2ViLnByb3RvYnVmLnYxLkN1c3RvbURhdGFIABI0CgtwbHVnaW5fZGF0YRgYIAEoCzIdLnJyd2ViLnByb3RvYnVmLnYxLlBsdWdpbkRhdGFIABIyCgphc3NldF9kYXRhGBkgASgLMhwucnJ3ZWIucHJvdG9idWYudjEuQXNzZXREYXRhSABCCQoHcGF5bG9hZEIICgZfZGVsYXkiCwoJRW1wdHlEYXRhIjcKCE1ldGFEYXRhEgwKBGhyZWYYASABKAkSDQoFd2lkdGgYAiABKAESDgoGaGVpZ2h0GAMgASgBInoKEEZ1bGxTbmFwc2hvdERhdGESLQoEdHJlZRgBIAEoCzIfLnJyd2ViLnByb3RvYnVmLnYxLkZsYXROb2RlVHJlZRIaChJpbml0aWFsX29mZnNldF90b3AYAiABKAESGwoTaW5pdGlhbF9vZmZzZXRfbGVmdBgDIAEoASJACgxGbGF0Tm9kZVRyZWUSMAoFbm9kZXMYASADKAsyIS5ycndlYi5wcm90b2J1Zi52MS5TZXJpYWxpemVkTm9kZSKsAgoOU2VyaWFsaXplZE5vZGUSCgoCaWQYASABKBESDAoEdHlwZRgCIAEoDRIUCgdyb290X2lkGAMgASgRSACIAQESDQoFZmxhZ3MYBCABKA0SEwoLY2hpbGRfY291bnQYBSABKA0SGAoLY29tcGF0X21vZGUYBiABKAlIAYgBARIMCgRuYW1lGAcgASgJEhEKCXB1YmxpY19pZBgIIAEoCRIRCglzeXN0ZW1faWQYCSABKAkSEAoIdGFnX25hbWUYCiABKAkSNAoKYXR0cmlidXRlcxgLIAMoCzIgLnJyd2ViLnByb3RvYnVmLnYxLk5vZGVBdHRyaWJ1dGUSFAoMdGV4dF9jb250ZW50GAwgASgJQgoKCF9yb290X2lkQg4KDF9jb21wYXRfbW9kZSKjAQoNTm9kZUF0dHJpYnV0ZRIMCgRuYW1lGAEgASgJEhYKDHN0cmluZ192YWx1ZRgCIAEoCUgAEhYKDG51bWJlcl92YWx1ZRgDIAEoAUgAEhcKDWJvb2xlYW5fdmFsdWUYBCABKAhIABIyCgpudWxsX3ZhbHVlGAUgASgOMhwucnJ3ZWIucHJvdG9idWYudjEuTnVsbFZhbHVlSABCBwoFdmFsdWUimQIKDE11dGF0aW9uRGF0YRIuCgV0ZXh0cxgBIAMoCzIfLnJyd2ViLnByb3RvYnVmLnYxLlRleHRNdXRhdGlvbhI4CgphdHRyaWJ1dGVzGAIgAygLMiQucnJ3ZWIucHJvdG9idWYudjEuQXR0cmlidXRlTXV0YXRpb24SNwoHcmVtb3ZlcxgDIAMoCzImLnJyd2ViLnByb3RvYnVmLnYxLlJlbW92ZWROb2RlTXV0YXRpb24SMgoEYWRkcxgEIAMoCzIkLnJyd2ViLnByb3RvYnVmLnYxLkFkZGVkTm9kZU11dGF0aW9uEh0KEGlzX2F0dGFjaF9pZnJhbWUYBSABKAhIAIgBAUITChFfaXNfYXR0YWNoX2lmcmFtZSJvCgxUZXh0TXV0YXRpb24SCgoCaWQYASABKBESFgoMc3RyaW5nX3ZhbHVlGAIgASgJSAASMgoKbnVsbF92YWx1ZRgDIAEoDjIcLnJyd2ViLnByb3RvYnVmLnYxLk51bGxWYWx1ZUgAQgcKBXZhbHVlIlkKEUF0dHJpYnV0ZU11dGF0aW9uEgoKAmlkGAEgASgREjgKCmF0dHJpYnV0ZXMYAiADKAsyJC5ycndlYi5wcm90b2J1Zi52MS5NdXRhdGlvbkF0dHJpYnV0ZSKuAQoRTXV0YXRpb25BdHRyaWJ1dGUSDAoEbmFtZRgBIAEoCRIWCgxzdHJpbmdfdmFsdWUYAiABKAlIABI2CgxzdHlsZV9vYmplY3QYAyABKAsyHi5ycndlYi5wcm90b2J1Zi52MS5TdHlsZU9iamVjdEgAEjIKCm51bGxfdmFsdWUYBCABKA4yHC5ycndlYi5wcm90b2J1Zi52MS5OdWxsVmFsdWVIAEIHCgV2YWx1ZSJDCgtTdHlsZU9iamVjdBI0Cgpwcm9wZXJ0aWVzGAEgAygLMiAucnJ3ZWIucHJvdG9idWYudjEuU3R5bGVQcm9wZXJ0eSKhAQoNU3R5bGVQcm9wZXJ0eRIMCgRuYW1lGAEgASgJEhYKDHN0cmluZ192YWx1ZRgCIAEoCUgAEhcKDWJvb2xlYW5fdmFsdWUYAyABKAhIABJIChN2YWx1ZV93aXRoX3ByaW9yaXR5GAQgASgLMikucnJ3ZWIucHJvdG9idWYudjEuU3R5bGVWYWx1ZVdpdGhQcmlvcml0eUgAQgcKBXZhbHVlIjkKFlN0eWxlVmFsdWVXaXRoUHJpb3JpdHkSDQoFdmFsdWUYASABKAkSEAoIcHJpb3JpdHkYAiABKAkiWgoTUmVtb3ZlZE5vZGVNdXRhdGlvbhIRCglwYXJlbnRfaWQYASABKBESCgoCaWQYAiABKBESFgoJaXNfc2hhZG93GAMgASgISACIAQFCDAoKX2lzX3NoYWRvdyKDAgoRQWRkZWROb2RlTXV0YXRpb24SEQoJcGFyZW50X2lkGAEgASgREhUKC3ByZXZpb3VzX2lkGAIgASgRSAASOAoQcHJldmlvdXNfaWRfbnVsbBgDIAEoDjIcLnJyd2ViLnByb3RvYnVmLnYxLk51bGxWYWx1ZUgAEhEKB25leHRfaWQYBCABKBFIARI0CgxuZXh0X2lkX251bGwYBSABKA4yHC5ycndlYi5wcm90b2J1Zi52MS5OdWxsVmFsdWVIARItCgR0cmVlGAYgASgLMh8ucnJ3ZWIucHJvdG9idWYudjEuRmxhdE5vZGVUcmVlQgoKCHByZXZpb3VzQgYKBG5leHQiVAoNTW91c2VNb3ZlRGF0YRIOCgZzb3VyY2UYASABKA0SMwoJcG9zaXRpb25zGAIgAygLMiAucnJ3ZWIucHJvdG9idWYudjEuTW91c2VQb3NpdGlvbiJGCg1Nb3VzZVBvc2l0aW9uEgkKAXgYASABKAESCQoBeRgCIAEoARIKCgJpZBgDIAEoERITCgt0aW1lX29mZnNldBgEIAEoESKUAQoUTW91c2VJbnRlcmFjdGlvbkRhdGESGAoQaW50ZXJhY3Rpb25fdHlwZRgBIAEoDRIKCgJpZBgCIAEoERIOCgF4GAMgASgBSACIAQESDgoBeRgEIAEoAUgBiAEBEhkKDHBvaW50ZXJfdHlwZRgFIAEoDUgCiAEBQgQKAl94QgQKAl95Qg8KDV9wb2ludGVyX3R5cGUiLgoKU2Nyb2xsRGF0YRIKCgJpZBgBIAEoERIJCgF4GAIgASgBEgkKAXkYAyABKAEiMwoSVmlld3BvcnRSZXNpemVEYXRhEg0KBXdpZHRoGAEgASgBEg4KBmhlaWdodBgCIAEoASJpCglJbnB1dERhdGESCgoCaWQYASABKBESDAoEdGV4dBgCIAEoCRISCgppc19jaGVja2VkGAMgASgIEhsKDnVzZXJfdHJpZ2dlcmVkGAQgASgISACIAQFCEQoPX3VzZXJfdHJpZ2dlcmVkIvABChRNZWRpYUludGVyYWN0aW9uRGF0YRIYChBpbnRlcmFjdGlvbl90eXBlGAEgASgNEgoKAmlkGAIgASgREhkKDGN1cnJlbnRfdGltZRgDIAEoAUgAiAEBEhMKBnZvbHVtZRgEIAEoAUgBiAEBEhIKBW11dGVkGAUgASgISAKIAQESEQoEbG9vcBgGIAEoCEgDiAEBEhoKDXBsYXliYWNrX3JhdGUYByABKAFIBIgBAUIPCg1fY3VycmVudF90aW1lQgkKB192b2x1bWVCCAoGX211dGVkQgcKBV9sb29wQhAKDl9wbGF5YmFja19yYXRlIh8KD05lc3RlZFJ1bGVJbmRleBIMCgRwYXRoGAEgAygRInwKEVN0eWxlU2hlZXRBZGRSdWxlEgwKBHJ1bGUYASABKAkSFAoKZmxhdF9pbmRleBgCIAEoEUgAEjoKDG5lc3RlZF9pbmRleBgDIAEoCzIiLnJyd2ViLnByb3RvYnVmLnYxLk5lc3RlZFJ1bGVJbmRleEgAQgcKBWluZGV4InEKFFN0eWxlU2hlZXREZWxldGVSdWxlEhQKCmZsYXRfaW5kZXgYASABKBFIABI6CgxuZXN0ZWRfaW5kZXgYAiABKAsyIi5ycndlYi5wcm90b2J1Zi52MS5OZXN0ZWRSdWxlSW5kZXhIAEIHCgVpbmRleCKMAgoSU3R5bGVTaGVldFJ1bGVEYXRhEg8KAmlkGAEgASgRSACIAQESFQoIc3R5bGVfaWQYAiABKBFIAYgBARIyCgRhZGRzGAMgAygLMiQucnJ3ZWIucHJvdG9idWYudjEuU3R5bGVTaGVldEFkZFJ1bGUSOAoHcmVtb3ZlcxgEIAMoCzInLnJyd2ViLnByb3RvYnVmLnYxLlN0eWxlU2hlZXREZWxldGVSdWxlEhQKB3JlcGxhY2UYBSABKAlIAogBARIZCgxyZXBsYWNlX3N5bmMYBiABKAlIA4gBAUIFCgNfaWRCCwoJX3N0eWxlX2lkQgoKCF9yZXBsYWNlQg8KDV9yZXBsYWNlX3N5bmMioAEKE1N0eWxlRGVjbGFyYXRpb25TZXQSEAoIcHJvcGVydHkYASABKAkSFgoMc3RyaW5nX3ZhbHVlGAIgASgJSAASMgoKbnVsbF92YWx1ZRgDIAEoDjIcLnJyd2ViLnByb3RvYnVmLnYxLk51bGxWYWx1ZUgAEhUKCHByaW9yaXR5GAQgASgJSAGIAQFCBwoFdmFsdWVCCwoJX3ByaW9yaXR5IioKFlN0eWxlRGVjbGFyYXRpb25SZW1vdmUSEAoIcHJvcGVydHkYASABKAki7gEKFFN0eWxlRGVjbGFyYXRpb25EYXRhEg8KAmlkGAEgASgRSACIAQESFQoIc3R5bGVfaWQYAiABKBFIAYgBARINCgVpbmRleBgDIAMoERI4CgNzZXQYBCABKAsyJi5ycndlYi5wcm90b2J1Zi52MS5TdHlsZURlY2xhcmF0aW9uU2V0SAKIAQESPgoGcmVtb3ZlGAUgASgLMikucnJ3ZWIucHJvdG9idWYudjEuU3R5bGVEZWNsYXJhdGlvblJlbW92ZUgDiAEBQgUKA19pZEILCglfc3R5bGVfaWRCBgoEX3NldEIJCgdfcmVtb3ZlIl8KFkFkb3B0ZWRTdHlsZURlZmluaXRpb24SEAoIc3R5bGVfaWQYASABKBESMwoFcnVsZXMYAiADKAsyJC5ycndlYi5wcm90b2J1Zi52MS5TdHlsZVNoZWV0QWRkUnVsZSKFAQoVQWRvcHRlZFN0eWxlU2hlZXREYXRhEgoKAmlkGAEgASgREhIKCmhhc19zdHlsZXMYAiABKAgSOQoGc3R5bGVzGAMgAygLMikucnJ3ZWIucHJvdG9idWYudjEuQWRvcHRlZFN0eWxlRGVmaW5pdGlvbhIRCglzdHlsZV9pZHMYBCADKBEigwEKD0ZvbnREZXNjcmlwdG9ycxJACgdlbnRyaWVzGAEgAygLMi8ucnJ3ZWIucHJvdG9idWYudjEuRm9udERlc2NyaXB0b3JzLkVudHJpZXNFbnRyeRouCgxFbnRyaWVzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASKNAQoIRm9udERhdGESDgoGZmFtaWx5GAEgASgJEhMKC2ZvbnRfc291cmNlGAIgASgJEg4KBmJ1ZmZlchgDIAEoCBI8CgtkZXNjcmlwdG9ycxgEIAEoCzIiLnJyd2ViLnByb3RvYnVmLnYxLkZvbnREZXNjcmlwdG9yc0gAiAEBQg4KDF9kZXNjcmlwdG9ycyJWCg5TZWxlY3Rpb25SYW5nZRINCgVzdGFydBgBIAEoERIUCgxzdGFydF9vZmZzZXQYAiABKBESCwoDZW5kGAMgASgREhIKCmVuZF9vZmZzZXQYBCABKBEiQgoNU2VsZWN0aW9uRGF0YRIxCgZyYW5nZXMYASADKAsyIS5ycndlYi5wcm90b2J1Zi52MS5TZWxlY3Rpb25SYW5nZSIjChNDdXN0b21FbGVtZW50RGVmaW5lEgwKBG5hbWUYASABKAkiWwoRQ3VzdG9tRWxlbWVudERhdGESOwoGZGVmaW5lGAEgASgLMiYucnJ3ZWIucHJvdG9idWYudjEuQ3VzdG9tRWxlbWVudERlZmluZUgAiAEBQgkKB19kZWZpbmUicQoVQ2FudmFzTXV0YXRpb25Db21tYW5kEhAKCHByb3BlcnR5GAEgASgJEiYKBGFyZ3MYAiADKAsyGC5ycndlYi5wcm90b2J1Zi52MS5WYWx1ZRITCgZzZXR0ZXIYAyABKAhIAIgBAUIJCgdfc2V0dGVyIoUBChJDYW52YXNNdXRhdGlvbkRhdGESCgoCaWQYASABKBESFgoOY2FudmFzX2NvbnRleHQYAiABKA0SDwoHYmF0Y2hlZBgDIAEoCBI6Cghjb21tYW5kcxgEIAMoCzIoLnJyd2ViLnByb3RvYnVmLnYxLkNhbnZhc011dGF0aW9uQ29tbWFuZCJ9ChFDYXB0aW9uQW5ub3RhdGlvbhIWCgxzdHJpbmdfdmFsdWUYASABKAlIABIyCgpudWxsX3ZhbHVlGAIgASgOMhwucnJ3ZWIucHJvdG9idWYudjEuTnVsbFZhbHVlSAASFAoKYm9vbF92YWx1ZRgDIAEoCEgAQgYKBHRleHQiKAoYVGltZWxpbmVNYXJrZXJBbm5vdGF0aW9uEgwKBHRleHQYASABKAkimQEKDkFubm90YXRpb25EYXRhEjcKB2NhcHRpb24YASABKAsyJC5ycndlYi5wcm90b2J1Zi52MS5DYXB0aW9uQW5ub3RhdGlvbkgAEkYKD3RpbWVsaW5lX21hcmtlchgCIAEoCzIrLnJyd2ViLnByb3RvYnVmLnYxLlRpbWVsaW5lTWFya2VyQW5ub3RhdGlvbkgAQgYKBGtpbmQiRAoKQ3VzdG9tRGF0YRILCgN0YWcYASABKAkSKQoHcGF5bG9hZBgCIAEoCzIYLnJyd2ViLnByb3RvYnVmLnYxLlZhbHVlIkcKClBsdWdpbkRhdGESDgoGcGx1Z2luGAEgASgJEikKB3BheWxvYWQYAiABKAsyGC5ycndlYi5wcm90b2J1Zi52MS5WYWx1ZSJfCgxBc3NldFN1Y2Nlc3MSKQoHcGF5bG9hZBgBIAEoCzIYLnJyd2ViLnByb3RvYnVmLnYxLlZhbHVlEhYKCXRpbWVzdGFtcBgCIAEoAUgAiAEBQgwKCl90aW1lc3RhbXAiPwoMQXNzZXRGYWlsdXJlEhMKBnN0YXR1cxgBIAEoEUgAiAEBEg8KB21lc3NhZ2UYAiABKAlCCQoHX3N0YXR1cyKKAQoJQXNzZXREYXRhEgsKA3VybBgBIAEoCRIyCgdzdWNjZXNzGAIgASgLMh8ucnJ3ZWIucHJvdG9idWYudjEuQXNzZXRTdWNjZXNzSAASMQoGZmFpbGVkGAMgASgLMh8ucnJ3ZWIucHJvdG9idWYudjEuQXNzZXRGYWlsdXJlSABCCQoHb3V0Y29tZSI3CgtPYmplY3RWYWx1ZRIoCgZmaWVsZHMYASADKAsyGC5ycndlYi5wcm90b2J1Zi52MS5GaWVsZCJDCgVGaWVsZBIRCglrZXlfaW5kZXgYASABKA0SJwoFdmFsdWUYAiABKAsyGC5ycndlYi5wcm90b2J1Zi52MS5WYWx1ZSI1CglMaXN0VmFsdWUSKAoGdmFsdWVzGAEgAygLMhgucnJ3ZWIucHJvdG9idWYudjEuVmFsdWUijgIKBVZhbHVlEjIKCm51bGxfdmFsdWUYASABKA4yHC5ycndlYi5wcm90b2J1Zi52MS5OdWxsVmFsdWVIABIUCgpib29sX3ZhbHVlGAIgASgISAASFwoNaW50ZWdlcl92YWx1ZRgDIAEoEkgAEhYKDGRvdWJsZV92YWx1ZRgEIAEoAUgAEhYKDHN0cmluZ192YWx1ZRgFIAEoCUgAEjYKDG9iamVjdF92YWx1ZRgGIAEoCzIeLnJyd2ViLnByb3RvYnVmLnYxLk9iamVjdFZhbHVlSAASMgoKbGlzdF92YWx1ZRgHIAEoCzIcLnJyd2ViLnByb3RvYnVmLnYxLkxpc3RWYWx1ZUgAQgYKBGtpbmQqJwoJTnVsbFZhbHVlEhoKFk5VTExfVkFMVUVfVU5TUEVDSUZJRUQQAGIGcHJvdG8z',
+    'CgtycndlYi5wcm90bxIRcnJ3ZWIucHJvdG9idWYudjEikwEKCkV2ZW50QmF0Y2gSDwoHdmVyc2lvbhgBIAEoDRISCgpzZXNzaW9uX2lkGAIgASgJEhAKCHNlcXVlbmNlGAMgASgNEhYKDmJhc2VfdGltZXN0YW1wGAQgASgDEgwKBGtleXMYBSADKAkSKAoGZXZlbnRzGAYgAygLMhgucnJ3ZWIucHJvdG9idWYudjEuRXZlbnQi0AsKBUV2ZW50EjAKCmV2ZW50X3R5cGUYASABKA4yHC5ycndlYi5wcm90b2J1Zi52MS5FdmVudFR5cGUSGgoSdGltZXN0YW1wX2RlbHRhX21zGAIgASgSEhIKBWRlbGF5GAMgASgBSAGIAQESMAoMZ2VuZXJpY19kYXRhGAQgASgLMhgucnJ3ZWIucHJvdG9idWYudjEuVmFsdWVIABIyCgplbXB0eV9kYXRhGAUgASgLMhwucnJ3ZWIucHJvdG9idWYudjEuRW1wdHlEYXRhSAASMAoJbWV0YV9kYXRhGAYgASgLMhsucnJ3ZWIucHJvdG9idWYudjEuTWV0YURhdGFIABJBChJmdWxsX3NuYXBzaG90X2RhdGEYByABKAsyIy5ycndlYi5wcm90b2J1Zi52MS5GdWxsU25hcHNob3REYXRhSAASOAoNbXV0YXRpb25fZGF0YRgIIAEoCzIfLnJyd2ViLnByb3RvYnVmLnYxLk11dGF0aW9uRGF0YUgAEjsKD21vdXNlX21vdmVfZGF0YRgJIAEoCzIgLnJyd2ViLnByb3RvYnVmLnYxLk1vdXNlTW92ZURhdGFIABJJChZtb3VzZV9pbnRlcmFjdGlvbl9kYXRhGAogASgLMicucnJ3ZWIucHJvdG9idWYudjEuTW91c2VJbnRlcmFjdGlvbkRhdGFIABI0CgtzY3JvbGxfZGF0YRgLIAEoCzIdLnJyd2ViLnByb3RvYnVmLnYxLlNjcm9sbERhdGFIABJFChR2aWV3cG9ydF9yZXNpemVfZGF0YRgMIAEoCzIlLnJyd2ViLnByb3RvYnVmLnYxLlZpZXdwb3J0UmVzaXplRGF0YUgAEjIKCmlucHV0X2RhdGEYDSABKAsyHC5ycndlYi5wcm90b2J1Zi52MS5JbnB1dERhdGFIABJJChZtZWRpYV9pbnRlcmFjdGlvbl9kYXRhGA4gASgLMicucnJ3ZWIucHJvdG9idWYudjEuTWVkaWFJbnRlcmFjdGlvbkRhdGFIABJGChVzdHlsZV9zaGVldF9ydWxlX2RhdGEYDyABKAsyJS5ycndlYi5wcm90b2J1Zi52MS5TdHlsZVNoZWV0UnVsZURhdGFIABJJChZzdHlsZV9kZWNsYXJhdGlvbl9kYXRhGBAgASgLMicucnJ3ZWIucHJvdG9idWYudjEuU3R5bGVEZWNsYXJhdGlvbkRhdGFIABJMChhhZG9wdGVkX3N0eWxlX3NoZWV0X2RhdGEYESABKAsyKC5ycndlYi5wcm90b2J1Zi52MS5BZG9wdGVkU3R5bGVTaGVldERhdGFIABIwCglmb250X2RhdGEYEiABKAsyGy5ycndlYi5wcm90b2J1Zi52MS5Gb250RGF0YUgAEjoKDnNlbGVjdGlvbl9kYXRhGBMgASgLMiAucnJ3ZWIucHJvdG9idWYudjEuU2VsZWN0aW9uRGF0YUgAEkMKE2N1c3RvbV9lbGVtZW50X2RhdGEYFCABKAsyJC5ycndlYi5wcm90b2J1Zi52MS5DdXN0b21FbGVtZW50RGF0YUgAEkUKFGNhbnZhc19tdXRhdGlvbl9kYXRhGBUgASgLMiUucnJ3ZWIucHJvdG9idWYudjEuQ2FudmFzTXV0YXRpb25EYXRhSAASPAoPYW5ub3RhdGlvbl9kYXRhGBYgASgLMiEucnJ3ZWIucHJvdG9idWYudjEuQW5ub3RhdGlvbkRhdGFIABI0CgtjdXN0b21fZGF0YRgXIAEoCzIdLnJyd2ViLnByb3RvYnVmLnYxLkN1c3RvbURhdGFIABI0CgtwbHVnaW5fZGF0YRgYIAEoCzIdLnJyd2ViLnByb3RvYnVmLnYxLlBsdWdpbkRhdGFIABIyCgphc3NldF9kYXRhGBkgASgLMhwucnJ3ZWIucHJvdG9idWYudjEuQXNzZXREYXRhSABCCQoHcGF5bG9hZEIICgZfZGVsYXkiCwoJRW1wdHlEYXRhIjcKCE1ldGFEYXRhEgwKBGhyZWYYASABKAkSDQoFd2lkdGgYAiABKAESDgoGaGVpZ2h0GAMgASgBInoKEEZ1bGxTbmFwc2hvdERhdGESLQoEdHJlZRgBIAEoCzIfLnJyd2ViLnByb3RvYnVmLnYxLkZsYXROb2RlVHJlZRIaChJpbml0aWFsX29mZnNldF90b3AYAiABKAESGwoTaW5pdGlhbF9vZmZzZXRfbGVmdBgDIAEoASJACgxGbGF0Tm9kZVRyZWUSMAoFbm9kZXMYASADKAsyIS5ycndlYi5wcm90b2J1Zi52MS5TZXJpYWxpemVkTm9kZSLOAgoOU2VyaWFsaXplZE5vZGUSCgoCaWQYASABKBESLgoJbm9kZV90eXBlGAIgASgOMhsucnJ3ZWIucHJvdG9idWYudjEuTm9kZVR5cGUSFAoHcm9vdF9pZBgDIAEoEUgAiAEBEg0KBWZsYWdzGAQgASgNEhMKC2NoaWxkX2NvdW50GAUgASgNEhgKC2NvbXBhdF9tb2RlGAYgASgJSAGIAQESDAoEbmFtZRgHIAEoCRIRCglwdWJsaWNfaWQYCCABKAkSEQoJc3lzdGVtX2lkGAkgASgJEhAKCHRhZ19uYW1lGAogASgJEjQKCmF0dHJpYnV0ZXMYCyADKAsyIC5ycndlYi5wcm90b2J1Zi52MS5Ob2RlQXR0cmlidXRlEhQKDHRleHRfY29udGVudBgMIAEoCUIKCghfcm9vdF9pZEIOCgxfY29tcGF0X21vZGUiowEKDU5vZGVBdHRyaWJ1dGUSDAoEbmFtZRgBIAEoCRIWCgxzdHJpbmdfdmFsdWUYAiABKAlIABIWCgxudW1iZXJfdmFsdWUYAyABKAFIABIXCg1ib29sZWFuX3ZhbHVlGAQgASgISAASMgoKbnVsbF92YWx1ZRgFIAEoDjIcLnJyd2ViLnByb3RvYnVmLnYxLk51bGxWYWx1ZUgAQgcKBXZhbHVlIpkCCgxNdXRhdGlvbkRhdGESLgoFdGV4dHMYASADKAsyHy5ycndlYi5wcm90b2J1Zi52MS5UZXh0TXV0YXRpb24SOAoKYXR0cmlidXRlcxgCIAMoCzIkLnJyd2ViLnByb3RvYnVmLnYxLkF0dHJpYnV0ZU11dGF0aW9uEjcKB3JlbW92ZXMYAyADKAsyJi5ycndlYi5wcm90b2J1Zi52MS5SZW1vdmVkTm9kZU11dGF0aW9uEjIKBGFkZHMYBCADKAsyJC5ycndlYi5wcm90b2J1Zi52MS5BZGRlZE5vZGVNdXRhdGlvbhIdChBpc19hdHRhY2hfaWZyYW1lGAUgASgISACIAQFCEwoRX2lzX2F0dGFjaF9pZnJhbWUibwoMVGV4dE11dGF0aW9uEgoKAmlkGAEgASgREhYKDHN0cmluZ192YWx1ZRgCIAEoCUgAEjIKCm51bGxfdmFsdWUYAyABKA4yHC5ycndlYi5wcm90b2J1Zi52MS5OdWxsVmFsdWVIAEIHCgV2YWx1ZSJZChFBdHRyaWJ1dGVNdXRhdGlvbhIKCgJpZBgBIAEoERI4CgphdHRyaWJ1dGVzGAIgAygLMiQucnJ3ZWIucHJvdG9idWYudjEuTXV0YXRpb25BdHRyaWJ1dGUi3wEKEU11dGF0aW9uQXR0cmlidXRlEgwKBG5hbWUYASABKAkSFgoMc3RyaW5nX3ZhbHVlGAIgASgJSAASNgoMc3R5bGVfb2JqZWN0GAMgASgLMh4ucnJ3ZWIucHJvdG9idWYudjEuU3R5bGVPYmplY3RIABIyCgpudWxsX3ZhbHVlGAQgASgOMhwucnJ3ZWIucHJvdG9idWYudjEuTnVsbFZhbHVlSAASFgoMbnVtYmVyX3ZhbHVlGAUgASgBSAASFwoNYm9vbGVhbl92YWx1ZRgGIAEoCEgAQgcKBXZhbHVlIkMKC1N0eWxlT2JqZWN0EjQKCnByb3BlcnRpZXMYASADKAsyIC5ycndlYi5wcm90b2J1Zi52MS5TdHlsZVByb3BlcnR5IqEBCg1TdHlsZVByb3BlcnR5EgwKBG5hbWUYASABKAkSFgoMc3RyaW5nX3ZhbHVlGAIgASgJSAASFwoNYm9vbGVhbl92YWx1ZRgDIAEoCEgAEkgKE3ZhbHVlX3dpdGhfcHJpb3JpdHkYBCABKAsyKS5ycndlYi5wcm90b2J1Zi52MS5TdHlsZVZhbHVlV2l0aFByaW9yaXR5SABCBwoFdmFsdWUiOQoWU3R5bGVWYWx1ZVdpdGhQcmlvcml0eRINCgV2YWx1ZRgBIAEoCRIQCghwcmlvcml0eRgCIAEoCSJaChNSZW1vdmVkTm9kZU11dGF0aW9uEhEKCXBhcmVudF9pZBgBIAEoERIKCgJpZBgCIAEoERIWCglpc19zaGFkb3cYAyABKAhIAIgBAUIMCgpfaXNfc2hhZG93IoMCChFBZGRlZE5vZGVNdXRhdGlvbhIRCglwYXJlbnRfaWQYASABKBESFQoLcHJldmlvdXNfaWQYAiABKBFIABI4ChBwcmV2aW91c19pZF9udWxsGAMgASgOMhwucnJ3ZWIucHJvdG9idWYudjEuTnVsbFZhbHVlSAASEQoHbmV4dF9pZBgEIAEoEUgBEjQKDG5leHRfaWRfbnVsbBgFIAEoDjIcLnJyd2ViLnByb3RvYnVmLnYxLk51bGxWYWx1ZUgBEi0KBHRyZWUYBiABKAsyHy5ycndlYi5wcm90b2J1Zi52MS5GbGF0Tm9kZVRyZWVCCgoIcHJldmlvdXNCBgoEbmV4dCJ4Cg1Nb3VzZU1vdmVEYXRhEjIKBnNvdXJjZRgBIAEoDjIiLnJyd2ViLnByb3RvYnVmLnYxLk1vdXNlTW92ZVNvdXJjZRIzCglwb3NpdGlvbnMYAiADKAsyIC5ycndlYi5wcm90b2J1Zi52MS5Nb3VzZVBvc2l0aW9uIkYKDU1vdXNlUG9zaXRpb24SCQoBeBgBIAEoARIJCgF5GAIgASgBEgoKAmlkGAMgASgREhMKC3RpbWVfb2Zmc2V0GAQgASgRIt0BChRNb3VzZUludGVyYWN0aW9uRGF0YRJBChBpbnRlcmFjdGlvbl90eXBlGAEgASgOMicucnJ3ZWIucHJvdG9idWYudjEuTW91c2VJbnRlcmFjdGlvblR5cGUSCgoCaWQYAiABKBESDgoBeBgDIAEoAUgAiAEBEg4KAXkYBCABKAFIAYgBARI5Cgxwb2ludGVyX3R5cGUYBSABKA4yHi5ycndlYi5wcm90b2J1Zi52MS5Qb2ludGVyVHlwZUgCiAEBQgQKAl94QgQKAl95Qg8KDV9wb2ludGVyX3R5cGUiLgoKU2Nyb2xsRGF0YRIKCgJpZBgBIAEoERIJCgF4GAIgASgBEgkKAXkYAyABKAEiMwoSVmlld3BvcnRSZXNpemVEYXRhEg0KBXdpZHRoGAEgASgBEg4KBmhlaWdodBgCIAEoASJpCglJbnB1dERhdGESCgoCaWQYASABKBESDAoEdGV4dBgCIAEoCRISCgppc19jaGVja2VkGAMgASgIEhsKDnVzZXJfdHJpZ2dlcmVkGAQgASgISACIAQFCEQoPX3VzZXJfdHJpZ2dlcmVkIpkCChRNZWRpYUludGVyYWN0aW9uRGF0YRJBChBpbnRlcmFjdGlvbl90eXBlGAEgASgOMicucnJ3ZWIucHJvdG9idWYudjEuTWVkaWFJbnRlcmFjdGlvblR5cGUSCgoCaWQYAiABKBESGQoMY3VycmVudF90aW1lGAMgASgBSACIAQESEwoGdm9sdW1lGAQgASgBSAGIAQESEgoFbXV0ZWQYBSABKAhIAogBARIRCgRsb29wGAYgASgISAOIAQESGgoNcGxheWJhY2tfcmF0ZRgHIAEoAUgEiAEBQg8KDV9jdXJyZW50X3RpbWVCCQoHX3ZvbHVtZUIICgZfbXV0ZWRCBwoFX2xvb3BCEAoOX3BsYXliYWNrX3JhdGUiHwoPTmVzdGVkUnVsZUluZGV4EgwKBHBhdGgYASADKBEifAoRU3R5bGVTaGVldEFkZFJ1bGUSDAoEcnVsZRgBIAEoCRIUCgpmbGF0X2luZGV4GAIgASgRSAASOgoMbmVzdGVkX2luZGV4GAMgASgLMiIucnJ3ZWIucHJvdG9idWYudjEuTmVzdGVkUnVsZUluZGV4SABCBwoFaW5kZXgicQoUU3R5bGVTaGVldERlbGV0ZVJ1bGUSFAoKZmxhdF9pbmRleBgBIAEoEUgAEjoKDG5lc3RlZF9pbmRleBgCIAEoCzIiLnJyd2ViLnByb3RvYnVmLnYxLk5lc3RlZFJ1bGVJbmRleEgAQgcKBWluZGV4IrMCChJTdHlsZVNoZWV0UnVsZURhdGESDwoCaWQYASABKBFIAIgBARIVCghzdHlsZV9pZBgCIAEoEUgBiAEBEjIKBGFkZHMYAyADKAsyJC5ycndlYi5wcm90b2J1Zi52MS5TdHlsZVNoZWV0QWRkUnVsZRI4CgdyZW1vdmVzGAQgAygLMicucnJ3ZWIucHJvdG9idWYudjEuU3R5bGVTaGVldERlbGV0ZVJ1bGUSFAoHcmVwbGFjZRgFIAEoCUgCiAEBEhkKDHJlcGxhY2Vfc3luYxgGIAEoCUgDiAEBEhAKCGhhc19hZGRzGAcgASgIEhMKC2hhc19yZW1vdmVzGAggASgIQgUKA19pZEILCglfc3R5bGVfaWRCCgoIX3JlcGxhY2VCDwoNX3JlcGxhY2Vfc3luYyKgAQoTU3R5bGVEZWNsYXJhdGlvblNldBIQCghwcm9wZXJ0eRgBIAEoCRIWCgxzdHJpbmdfdmFsdWUYAiABKAlIABIyCgpudWxsX3ZhbHVlGAMgASgOMhwucnJ3ZWIucHJvdG9idWYudjEuTnVsbFZhbHVlSAASFQoIcHJpb3JpdHkYBCABKAlIAYgBAUIHCgV2YWx1ZUILCglfcHJpb3JpdHkiKgoWU3R5bGVEZWNsYXJhdGlvblJlbW92ZRIQCghwcm9wZXJ0eRgBIAEoCSLuAQoUU3R5bGVEZWNsYXJhdGlvbkRhdGESDwoCaWQYASABKBFIAIgBARIVCghzdHlsZV9pZBgCIAEoEUgBiAEBEg0KBWluZGV4GAMgAygREjgKA3NldBgEIAEoCzImLnJyd2ViLnByb3RvYnVmLnYxLlN0eWxlRGVjbGFyYXRpb25TZXRIAogBARI+CgZyZW1vdmUYBSABKAsyKS5ycndlYi5wcm90b2J1Zi52MS5TdHlsZURlY2xhcmF0aW9uUmVtb3ZlSAOIAQFCBQoDX2lkQgsKCV9zdHlsZV9pZEIGCgRfc2V0QgkKB19yZW1vdmUiXwoWQWRvcHRlZFN0eWxlRGVmaW5pdGlvbhIQCghzdHlsZV9pZBgBIAEoERIzCgVydWxlcxgCIAMoCzIkLnJyd2ViLnByb3RvYnVmLnYxLlN0eWxlU2hlZXRBZGRSdWxlIoUBChVBZG9wdGVkU3R5bGVTaGVldERhdGESCgoCaWQYASABKBESEgoKaGFzX3N0eWxlcxgCIAEoCBI5CgZzdHlsZXMYAyADKAsyKS5ycndlYi5wcm90b2J1Zi52MS5BZG9wdGVkU3R5bGVEZWZpbml0aW9uEhEKCXN0eWxlX2lkcxgEIAMoESKDAQoPRm9udERlc2NyaXB0b3JzEkAKB2VudHJpZXMYASADKAsyLy5ycndlYi5wcm90b2J1Zi52MS5Gb250RGVzY3JpcHRvcnMuRW50cmllc0VudHJ5Gi4KDEVudHJpZXNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIo0BCghGb250RGF0YRIOCgZmYW1pbHkYASABKAkSEwoLZm9udF9zb3VyY2UYAiABKAkSDgoGYnVmZmVyGAMgASgIEjwKC2Rlc2NyaXB0b3JzGAQgASgLMiIucnJ3ZWIucHJvdG9idWYudjEuRm9udERlc2NyaXB0b3JzSACIAQFCDgoMX2Rlc2NyaXB0b3JzIlYKDlNlbGVjdGlvblJhbmdlEg0KBXN0YXJ0GAEgASgREhQKDHN0YXJ0X29mZnNldBgCIAEoERILCgNlbmQYAyABKBESEgoKZW5kX29mZnNldBgEIAEoESJCCg1TZWxlY3Rpb25EYXRhEjEKBnJhbmdlcxgBIAMoCzIhLnJyd2ViLnByb3RvYnVmLnYxLlNlbGVjdGlvblJhbmdlIiMKE0N1c3RvbUVsZW1lbnREZWZpbmUSDAoEbmFtZRgBIAEoCSJbChFDdXN0b21FbGVtZW50RGF0YRI7CgZkZWZpbmUYASABKAsyJi5ycndlYi5wcm90b2J1Zi52MS5DdXN0b21FbGVtZW50RGVmaW5lSACIAQFCCQoHX2RlZmluZSJxChVDYW52YXNNdXRhdGlvbkNvbW1hbmQSEAoIcHJvcGVydHkYASABKAkSJgoEYXJncxgCIAMoCzIYLnJyd2ViLnByb3RvYnVmLnYxLlZhbHVlEhMKBnNldHRlchgDIAEoCEgAiAEBQgkKB19zZXR0ZXIiqwEKEkNhbnZhc011dGF0aW9uRGF0YRIKCgJpZBgBIAEoERI8Cg5jYW52YXNfY29udGV4dBgCIAEoDjIkLnJyd2ViLnByb3RvYnVmLnYxLkNhbnZhc0NvbnRleHRUeXBlEg8KB2JhdGNoZWQYAyABKAgSOgoIY29tbWFuZHMYBCADKAsyKC5ycndlYi5wcm90b2J1Zi52MS5DYW52YXNNdXRhdGlvbkNvbW1hbmQifQoRQ2FwdGlvbkFubm90YXRpb24SFgoMc3RyaW5nX3ZhbHVlGAEgASgJSAASMgoKbnVsbF92YWx1ZRgCIAEoDjIcLnJyd2ViLnByb3RvYnVmLnYxLk51bGxWYWx1ZUgAEhQKCmJvb2xfdmFsdWUYAyABKAhIAEIGCgR0ZXh0IigKGFRpbWVsaW5lTWFya2VyQW5ub3RhdGlvbhIMCgR0ZXh0GAEgASgJIpkBCg5Bbm5vdGF0aW9uRGF0YRI3CgdjYXB0aW9uGAEgASgLMiQucnJ3ZWIucHJvdG9idWYudjEuQ2FwdGlvbkFubm90YXRpb25IABJGCg90aW1lbGluZV9tYXJrZXIYAiABKAsyKy5ycndlYi5wcm90b2J1Zi52MS5UaW1lbGluZU1hcmtlckFubm90YXRpb25IAEIGCgRraW5kIkQKCkN1c3RvbURhdGESCwoDdGFnGAEgASgJEikKB3BheWxvYWQYAiABKAsyGC5ycndlYi5wcm90b2J1Zi52MS5WYWx1ZSJHCgpQbHVnaW5EYXRhEg4KBnBsdWdpbhgBIAEoCRIpCgdwYXlsb2FkGAIgASgLMhgucnJ3ZWIucHJvdG9idWYudjEuVmFsdWUiXwoMQXNzZXRTdWNjZXNzEikKB3BheWxvYWQYASABKAsyGC5ycndlYi5wcm90b2J1Zi52MS5WYWx1ZRIWCgl0aW1lc3RhbXAYAiABKAFIAIgBAUIMCgpfdGltZXN0YW1wIj8KDEFzc2V0RmFpbHVyZRITCgZzdGF0dXMYASABKBFIAIgBARIPCgdtZXNzYWdlGAIgASgJQgkKB19zdGF0dXMiigEKCUFzc2V0RGF0YRILCgN1cmwYASABKAkSMgoHc3VjY2VzcxgCIAEoCzIfLnJyd2ViLnByb3RvYnVmLnYxLkFzc2V0U3VjY2Vzc0gAEjEKBmZhaWxlZBgDIAEoCzIfLnJyd2ViLnByb3RvYnVmLnYxLkFzc2V0RmFpbHVyZUgAQgkKB291dGNvbWUiNwoLT2JqZWN0VmFsdWUSKAoGZmllbGRzGAEgAygLMhgucnJ3ZWIucHJvdG9idWYudjEuRmllbGQiQwoFRmllbGQSEQoJa2V5X2luZGV4GAEgASgNEicKBXZhbHVlGAIgASgLMhgucnJ3ZWIucHJvdG9idWYudjEuVmFsdWUiNQoJTGlzdFZhbHVlEigKBnZhbHVlcxgBIAMoCzIYLnJyd2ViLnByb3RvYnVmLnYxLlZhbHVlIo4CCgVWYWx1ZRIyCgpudWxsX3ZhbHVlGAEgASgOMhwucnJ3ZWIucHJvdG9idWYudjEuTnVsbFZhbHVlSAASFAoKYm9vbF92YWx1ZRgCIAEoCEgAEhcKDWludGVnZXJfdmFsdWUYAyABKBJIABIWCgxkb3VibGVfdmFsdWUYBCABKAFIABIWCgxzdHJpbmdfdmFsdWUYBSABKAlIABI2CgxvYmplY3RfdmFsdWUYBiABKAsyHi5ycndlYi5wcm90b2J1Zi52MS5PYmplY3RWYWx1ZUgAEjIKCmxpc3RfdmFsdWUYByABKAsyHC5ycndlYi5wcm90b2J1Zi52MS5MaXN0VmFsdWVIAEIGCgRraW5kKvoBCglFdmVudFR5cGUSIQodRVZFTlRfVFlQRV9ET01fQ09OVEVOVF9MT0FERUQQABITCg9FVkVOVF9UWVBFX0xPQUQQARIcChhFVkVOVF9UWVBFX0ZVTExfU05BUFNIT1QQAhIjCh9FVkVOVF9UWVBFX0lOQ1JFTUVOVEFMX1NOQVBTSE9UEAMSEwoPRVZFTlRfVFlQRV9NRVRBEAQSFQoRRVZFTlRfVFlQRV9DVVNUT00QBRIVChFFVkVOVF9UWVBFX1BMVUdJThAGEhQKEEVWRU5UX1RZUEVfQVNTRVQQBxIZChVFVkVOVF9UWVBFX0FOTk9UQVRJT04QCCqWAQoITm9kZVR5cGUSFgoSTk9ERV9UWVBFX0RPQ1VNRU5UEAASGwoXTk9ERV9UWVBFX0RPQ1VNRU5UX1RZUEUQARIVChFOT0RFX1RZUEVfRUxFTUVOVBACEhIKDk5PREVfVFlQRV9URVhUEAMSEwoPTk9ERV9UWVBFX0NEQVRBEAQSFQoRTk9ERV9UWVBFX0NPTU1FTlQQBSqpAQoITm9kZUZsYWcSEgoOTk9ERV9GTEFHX05PTkUQABIRCg1OT0RFX0ZMQUdfU1ZHEAESFQoRTk9ERV9GTEFHX0JMT0NLRUQQAhIUChBOT0RFX0ZMQUdfQ1VTVE9NEAQSGAoUTk9ERV9GTEFHX1NUWUxFX1RFWFQQCBIZChVOT0RFX0ZMQUdfU0hBRE9XX0hPU1QQEBIUChBOT0RFX0ZMQUdfU0hBRE9XECAqlAEKD01vdXNlTW92ZVNvdXJjZRIhCh1NT1VTRV9NT1ZFX1NPVVJDRV9VTlNQRUNJRklFRBAAEiAKHE1PVVNFX01PVkVfU09VUkNFX01PVVNFX01PVkUQARIgChxNT1VTRV9NT1ZFX1NPVVJDRV9UT1VDSF9NT1ZFEAYSGgoWTU9VU0VfTU9WRV9TT1VSQ0VfRFJBRxAMKoYDChRNb3VzZUludGVyYWN0aW9uVHlwZRIeChpNT1VTRV9JTlRFUkFDVElPTl9NT1VTRV9VUBAAEiAKHE1PVVNFX0lOVEVSQUNUSU9OX01PVVNFX0RPV04QARIbChdNT1VTRV9JTlRFUkFDVElPTl9DTElDSxACEiIKHk1PVVNFX0lOVEVSQUNUSU9OX0NPTlRFWFRfTUVOVRADEh8KG01PVVNFX0lOVEVSQUNUSU9OX0RCTF9DTElDSxAEEhsKF01PVVNFX0lOVEVSQUNUSU9OX0ZPQ1VTEAUSGgoWTU9VU0VfSU5URVJBQ1RJT05fQkxVUhAGEiEKHU1PVVNFX0lOVEVSQUNUSU9OX1RPVUNIX1NUQVJUEAcSKQolTU9VU0VfSU5URVJBQ1RJT05fVE9VQ0hfTU9WRV9ERVBBUlRFRBAIEh8KG01PVVNFX0lOVEVSQUNUSU9OX1RPVUNIX0VORBAJEiIKHk1PVVNFX0lOVEVSQUNUSU9OX1RPVUNIX0NBTkNFTBAKKlMKC1BvaW50ZXJUeXBlEhYKElBPSU5URVJfVFlQRV9NT1VTRRAAEhQKEFBPSU5URVJfVFlQRV9QRU4QARIWChJQT0lOVEVSX1RZUEVfVE9VQ0gQAiq1AQoUTWVkaWFJbnRlcmFjdGlvblR5cGUSGgoWTUVESUFfSU5URVJBQ1RJT05fUExBWRAAEhsKF01FRElBX0lOVEVSQUNUSU9OX1BBVVNFEAESHAoYTUVESUFfSU5URVJBQ1RJT05fU0VFS0VEEAISIwofTUVESUFfSU5URVJBQ1RJT05fVk9MVU1FX0NIQU5HRRADEiEKHU1FRElBX0lOVEVSQUNUSU9OX1JBVEVfQ0hBTkdFEAQqXwoRQ2FudmFzQ29udGV4dFR5cGUSFQoRQ0FOVkFTX0NPTlRFWFRfMkQQABIYChRDQU5WQVNfQ09OVEVYVF9XRUJHTBABEhkKFUNBTlZBU19DT05URVhUX1dFQkdMMhACKicKCU51bGxWYWx1ZRIaChZOVUxMX1ZBTFVFX1VOU1BFQ0lGSUVEEABiBnByb3RvMw',
   );
 
 /**
@@ -71,9 +71,9 @@ export const EventBatchSchema: GenMessage<EventBatch> =
  */
 export type Event = Message<'rrweb.protobuf.v1.Event'> & {
   /**
-   * @generated from field: uint32 type = 1;
+   * @generated from field: rrweb.protobuf.v1.EventType event_type = 1;
    */
-  type: number;
+  eventType: EventType;
 
   /**
    * @generated from field: sint64 timestamp_delta_ms = 2;
@@ -347,14 +347,6 @@ export const FlatNodeTreeSchema: GenMessage<FlatNodeTree> =
   messageDesc(file_rrweb, 5);
 
 /**
- * Node flags bitmask:
- * bit 0: isSVG
- * bit 1: needBlock
- * bit 2: isCustom
- * bit 3: isStyle
- * bit 4: isShadowHost
- * bit 5: isShadow
- *
  * @generated from message rrweb.protobuf.v1.SerializedNode
  */
 export type SerializedNode = Message<'rrweb.protobuf.v1.SerializedNode'> & {
@@ -364,9 +356,9 @@ export type SerializedNode = Message<'rrweb.protobuf.v1.SerializedNode'> & {
   id: number;
 
   /**
-   * @generated from field: uint32 type = 2;
+   * @generated from field: rrweb.protobuf.v1.NodeType node_type = 2;
    */
-  type: number;
+  nodeType: NodeType;
 
   /**
    * @generated from field: optional sint32 root_id = 3;
@@ -374,6 +366,8 @@ export type SerializedNode = Message<'rrweb.protobuf.v1.SerializedNode'> & {
   rootId?: number | undefined;
 
   /**
+   * Bitmask of NodeFlag values.
+   *
    * @generated from field: uint32 flags = 4;
    */
   flags: number;
@@ -614,6 +608,20 @@ export type MutationAttribute =
           value: NullValue;
           case: 'nullValue';
         }
+      | {
+          /**
+           * @generated from field: double number_value = 5;
+           */
+          value: number;
+          case: 'numberValue';
+        }
+      | {
+          /**
+           * @generated from field: bool boolean_value = 6;
+           */
+          value: boolean;
+          case: 'booleanValue';
+        }
       | { case: undefined; value?: undefined };
   };
 
@@ -810,9 +818,9 @@ export const AddedNodeMutationSchema: GenMessage<AddedNodeMutation> =
  */
 export type MouseMoveData = Message<'rrweb.protobuf.v1.MouseMoveData'> & {
   /**
-   * @generated from field: uint32 source = 1;
+   * @generated from field: rrweb.protobuf.v1.MouseMoveSource source = 1;
    */
-  source: number;
+  source: MouseMoveSource;
 
   /**
    * @generated from field: repeated rrweb.protobuf.v1.MousePosition positions = 2;
@@ -867,9 +875,9 @@ export const MousePositionSchema: GenMessage<MousePosition> =
 export type MouseInteractionData =
   Message<'rrweb.protobuf.v1.MouseInteractionData'> & {
     /**
-     * @generated from field: uint32 interaction_type = 1;
+     * @generated from field: rrweb.protobuf.v1.MouseInteractionType interaction_type = 1;
      */
-    interactionType: number;
+    interactionType: MouseInteractionType;
 
     /**
      * @generated from field: sint32 id = 2;
@@ -887,9 +895,9 @@ export type MouseInteractionData =
     y?: number | undefined;
 
     /**
-     * @generated from field: optional uint32 pointer_type = 5;
+     * @generated from field: optional rrweb.protobuf.v1.PointerType pointer_type = 5;
      */
-    pointerType?: number | undefined;
+    pointerType?: PointerType | undefined;
   };
 
 /**
@@ -991,9 +999,9 @@ export const InputDataSchema: GenMessage<InputData> =
 export type MediaInteractionData =
   Message<'rrweb.protobuf.v1.MediaInteractionData'> & {
     /**
-     * @generated from field: uint32 interaction_type = 1;
+     * @generated from field: rrweb.protobuf.v1.MediaInteractionType interaction_type = 1;
      */
-    interactionType: number;
+    interactionType: MediaInteractionType;
 
     /**
      * @generated from field: sint32 id = 2;
@@ -1159,6 +1167,16 @@ export type StyleSheetRuleData =
      * @generated from field: optional string replace_sync = 6;
      */
     replaceSync?: string | undefined;
+
+    /**
+     * @generated from field: bool has_adds = 7;
+     */
+    hasAdds: boolean;
+
+    /**
+     * @generated from field: bool has_removes = 8;
+     */
+    hasRemoves: boolean;
   };
 
 /**
@@ -1509,9 +1527,9 @@ export type CanvasMutationData =
     id: number;
 
     /**
-     * @generated from field: uint32 canvas_context = 2;
+     * @generated from field: rrweb.protobuf.v1.CanvasContextType canvas_context = 2;
      */
-    canvasContext: number;
+    canvasContext: CanvasContextType;
 
     /**
      * @generated from field: bool batched = 3;
@@ -1883,6 +1901,358 @@ export const ValueSchema: GenMessage<Value> =
   messageDesc(file_rrweb, 52);
 
 /**
+ * Mirrors @rrweb/types EventType numeric values 1:1.
+ *
+ * @generated from enum rrweb.protobuf.v1.EventType
+ */
+export enum EventType {
+  /**
+   * @generated from enum value: EVENT_TYPE_DOM_CONTENT_LOADED = 0;
+   */
+  DOM_CONTENT_LOADED = 0,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_LOAD = 1;
+   */
+  LOAD = 1,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_FULL_SNAPSHOT = 2;
+   */
+  FULL_SNAPSHOT = 2,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_INCREMENTAL_SNAPSHOT = 3;
+   */
+  INCREMENTAL_SNAPSHOT = 3,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_META = 4;
+   */
+  META = 4,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_CUSTOM = 5;
+   */
+  CUSTOM = 5,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_PLUGIN = 6;
+   */
+  PLUGIN = 6,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_ASSET = 7;
+   */
+  ASSET = 7,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_ANNOTATION = 8;
+   */
+  ANNOTATION = 8,
+}
+
+/**
+ * Describes the enum rrweb.protobuf.v1.EventType.
+ */
+export const EventTypeSchema: GenEnum<EventType> =
+  /*@__PURE__*/
+  enumDesc(file_rrweb, 0);
+
+/**
+ * Mirrors @rrweb/types NodeType numeric values 1:1.
+ *
+ * @generated from enum rrweb.protobuf.v1.NodeType
+ */
+export enum NodeType {
+  /**
+   * @generated from enum value: NODE_TYPE_DOCUMENT = 0;
+   */
+  DOCUMENT = 0,
+
+  /**
+   * @generated from enum value: NODE_TYPE_DOCUMENT_TYPE = 1;
+   */
+  DOCUMENT_TYPE = 1,
+
+  /**
+   * @generated from enum value: NODE_TYPE_ELEMENT = 2;
+   */
+  ELEMENT = 2,
+
+  /**
+   * @generated from enum value: NODE_TYPE_TEXT = 3;
+   */
+  TEXT = 3,
+
+  /**
+   * @generated from enum value: NODE_TYPE_CDATA = 4;
+   */
+  CDATA = 4,
+
+  /**
+   * @generated from enum value: NODE_TYPE_COMMENT = 5;
+   */
+  COMMENT = 5,
+}
+
+/**
+ * Describes the enum rrweb.protobuf.v1.NodeType.
+ */
+export const NodeTypeSchema: GenEnum<NodeType> =
+  /*@__PURE__*/
+  enumDesc(file_rrweb, 1);
+
+/**
+ * Bitmask constants for SerializedNode.flags.
+ *
+ * @generated from enum rrweb.protobuf.v1.NodeFlag
+ */
+export enum NodeFlag {
+  /**
+   * @generated from enum value: NODE_FLAG_NONE = 0;
+   */
+  NONE = 0,
+
+  /**
+   * @generated from enum value: NODE_FLAG_SVG = 1;
+   */
+  SVG = 1,
+
+  /**
+   * @generated from enum value: NODE_FLAG_BLOCKED = 2;
+   */
+  BLOCKED = 2,
+
+  /**
+   * @generated from enum value: NODE_FLAG_CUSTOM = 4;
+   */
+  CUSTOM = 4,
+
+  /**
+   * @generated from enum value: NODE_FLAG_STYLE_TEXT = 8;
+   */
+  STYLE_TEXT = 8,
+
+  /**
+   * @generated from enum value: NODE_FLAG_SHADOW_HOST = 16;
+   */
+  SHADOW_HOST = 16,
+
+  /**
+   * @generated from enum value: NODE_FLAG_SHADOW = 32;
+   */
+  SHADOW = 32,
+}
+
+/**
+ * Describes the enum rrweb.protobuf.v1.NodeFlag.
+ */
+export const NodeFlagSchema: GenEnum<NodeFlag> =
+  /*@__PURE__*/
+  enumDesc(file_rrweb, 2);
+
+/**
+ * Mirrors @rrweb/types IncrementalSource numeric values for pointer move streams.
+ *
+ * @generated from enum rrweb.protobuf.v1.MouseMoveSource
+ */
+export enum MouseMoveSource {
+  /**
+   * @generated from enum value: MOUSE_MOVE_SOURCE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: MOUSE_MOVE_SOURCE_MOUSE_MOVE = 1;
+   */
+  MOUSE_MOVE = 1,
+
+  /**
+   * @generated from enum value: MOUSE_MOVE_SOURCE_TOUCH_MOVE = 6;
+   */
+  TOUCH_MOVE = 6,
+
+  /**
+   * @generated from enum value: MOUSE_MOVE_SOURCE_DRAG = 12;
+   */
+  DRAG = 12,
+}
+
+/**
+ * Describes the enum rrweb.protobuf.v1.MouseMoveSource.
+ */
+export const MouseMoveSourceSchema: GenEnum<MouseMoveSource> =
+  /*@__PURE__*/
+  enumDesc(file_rrweb, 3);
+
+/**
+ * Mirrors @rrweb/types MouseInteractions numeric values 1:1.
+ *
+ * @generated from enum rrweb.protobuf.v1.MouseInteractionType
+ */
+export enum MouseInteractionType {
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_MOUSE_UP = 0;
+   */
+  MOUSE_INTERACTION_MOUSE_UP = 0,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_MOUSE_DOWN = 1;
+   */
+  MOUSE_INTERACTION_MOUSE_DOWN = 1,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_CLICK = 2;
+   */
+  MOUSE_INTERACTION_CLICK = 2,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_CONTEXT_MENU = 3;
+   */
+  MOUSE_INTERACTION_CONTEXT_MENU = 3,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_DBL_CLICK = 4;
+   */
+  MOUSE_INTERACTION_DBL_CLICK = 4,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_FOCUS = 5;
+   */
+  MOUSE_INTERACTION_FOCUS = 5,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_BLUR = 6;
+   */
+  MOUSE_INTERACTION_BLUR = 6,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_TOUCH_START = 7;
+   */
+  MOUSE_INTERACTION_TOUCH_START = 7,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_TOUCH_MOVE_DEPARTED = 8;
+   */
+  MOUSE_INTERACTION_TOUCH_MOVE_DEPARTED = 8,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_TOUCH_END = 9;
+   */
+  MOUSE_INTERACTION_TOUCH_END = 9,
+
+  /**
+   * @generated from enum value: MOUSE_INTERACTION_TOUCH_CANCEL = 10;
+   */
+  MOUSE_INTERACTION_TOUCH_CANCEL = 10,
+}
+
+/**
+ * Describes the enum rrweb.protobuf.v1.MouseInteractionType.
+ */
+export const MouseInteractionTypeSchema: GenEnum<MouseInteractionType> =
+  /*@__PURE__*/
+  enumDesc(file_rrweb, 4);
+
+/**
+ * Mirrors @rrweb/types PointerTypes numeric values 1:1.
+ *
+ * @generated from enum rrweb.protobuf.v1.PointerType
+ */
+export enum PointerType {
+  /**
+   * @generated from enum value: POINTER_TYPE_MOUSE = 0;
+   */
+  MOUSE = 0,
+
+  /**
+   * @generated from enum value: POINTER_TYPE_PEN = 1;
+   */
+  PEN = 1,
+
+  /**
+   * @generated from enum value: POINTER_TYPE_TOUCH = 2;
+   */
+  TOUCH = 2,
+}
+
+/**
+ * Describes the enum rrweb.protobuf.v1.PointerType.
+ */
+export const PointerTypeSchema: GenEnum<PointerType> =
+  /*@__PURE__*/
+  enumDesc(file_rrweb, 5);
+
+/**
+ * Mirrors @rrweb/types MediaInteractions numeric values 1:1.
+ *
+ * @generated from enum rrweb.protobuf.v1.MediaInteractionType
+ */
+export enum MediaInteractionType {
+  /**
+   * @generated from enum value: MEDIA_INTERACTION_PLAY = 0;
+   */
+  MEDIA_INTERACTION_PLAY = 0,
+
+  /**
+   * @generated from enum value: MEDIA_INTERACTION_PAUSE = 1;
+   */
+  MEDIA_INTERACTION_PAUSE = 1,
+
+  /**
+   * @generated from enum value: MEDIA_INTERACTION_SEEKED = 2;
+   */
+  MEDIA_INTERACTION_SEEKED = 2,
+
+  /**
+   * @generated from enum value: MEDIA_INTERACTION_VOLUME_CHANGE = 3;
+   */
+  MEDIA_INTERACTION_VOLUME_CHANGE = 3,
+
+  /**
+   * @generated from enum value: MEDIA_INTERACTION_RATE_CHANGE = 4;
+   */
+  MEDIA_INTERACTION_RATE_CHANGE = 4,
+}
+
+/**
+ * Describes the enum rrweb.protobuf.v1.MediaInteractionType.
+ */
+export const MediaInteractionTypeSchema: GenEnum<MediaInteractionType> =
+  /*@__PURE__*/
+  enumDesc(file_rrweb, 6);
+
+/**
+ * Mirrors @rrweb/types CanvasContext numeric values 1:1.
+ *
+ * @generated from enum rrweb.protobuf.v1.CanvasContextType
+ */
+export enum CanvasContextType {
+  /**
+   * @generated from enum value: CANVAS_CONTEXT_2D = 0;
+   */
+  CANVAS_CONTEXT_2D = 0,
+
+  /**
+   * @generated from enum value: CANVAS_CONTEXT_WEBGL = 1;
+   */
+  CANVAS_CONTEXT_WEBGL = 1,
+
+  /**
+   * @generated from enum value: CANVAS_CONTEXT_WEBGL2 = 2;
+   */
+  CANVAS_CONTEXT_WEBGL2 = 2,
+}
+
+/**
+ * Describes the enum rrweb.protobuf.v1.CanvasContextType.
+ */
+export const CanvasContextTypeSchema: GenEnum<CanvasContextType> =
+  /*@__PURE__*/
+  enumDesc(file_rrweb, 7);
+
+/**
  * @generated from enum rrweb.protobuf.v1.NullValue
  */
 export enum NullValue {
@@ -1897,4 +2267,4 @@ export enum NullValue {
  */
 export const NullValueSchema: GenEnum<NullValue> =
   /*@__PURE__*/
-  enumDesc(file_rrweb, 0);
+  enumDesc(file_rrweb, 8);

@@ -1,15 +1,18 @@
 import { EventType } from '@rrweb/types';
-import { unzlibSync, zlibSync } from 'fflate';
+import { Unzlib, zlibSync } from 'fflate';
 import { decodeEventBatch, type DecodedEventBatch } from './codec';
 
 export const RRWEB_EVENT_FRAME_VERSION = 1;
 export const RRWEB_EVENT_FRAME_HEADER_BYTES = 20;
+export const DEFAULT_MAX_DECOMPRESSED_BYTES = 32 * 1024 * 1024;
 
 const MAGIC = [0x52, 0x52, 0x50, 0x42] as const; // RRPB
 const FLAG_FULL_SNAPSHOT = 1 << 0;
 const FLAG_COMPRESSED = 1 << 1;
 const KNOWN_FLAGS = FLAG_FULL_SNAPSHOT | FLAG_COMPRESSED;
 const DEFAULT_AUTO_COMPRESS_THRESHOLD_BYTES = 4096;
+const DECOMPRESS_INPUT_CHUNK_BYTES = 4096;
+const ADLER32_MOD = 65521;
 
 export type FrameCompression =
   | 'none'
@@ -34,6 +37,10 @@ export type InspectedEventFrame = {
   containsFullSnapshot: boolean;
   compressed: boolean;
   payload: Uint8Array;
+};
+
+export type DecodeEventFrameOptions = {
+  maxDecompressedBytes?: number;
 };
 
 export type DecodedEventFrame = DecodedEventBatch &
@@ -127,10 +134,22 @@ export function inspectEventFrame(bytes: Uint8Array): InspectedEventFrame {
   };
 }
 
-export function decodeEventFrame(bytes: Uint8Array): DecodedEventFrame {
+export function decodeEventFrame(
+  bytes: Uint8Array,
+  options?: DecodeEventFrameOptions,
+): DecodedEventFrame {
+  const maxDecompressedBytes =
+    options?.maxDecompressedBytes ?? DEFAULT_MAX_DECOMPRESSED_BYTES;
+  if (
+    !Number.isSafeInteger(maxDecompressedBytes) ||
+    maxDecompressedBytes <= 0
+  ) {
+    throw new RangeError('maxDecompressedBytes must be a positive integer');
+  }
+
   const inspected = inspectEventFrame(bytes);
   const protobufPayload = inspected.compressed
-    ? unzlibSync(inspected.payload)
+    ? unzlibWithLimit(inspected.payload, maxDecompressedBytes)
     : inspected.payload;
   const batch = decodeEventBatch(protobufPayload);
   if (batch.sequence !== inspected.sequence) {
@@ -156,6 +175,73 @@ export function decodeEventFrame(bytes: Uint8Array): DecodedEventFrame {
     containsFullSnapshot,
     compressed: inspected.compressed,
   };
+}
+
+function unzlibWithLimit(input: Uint8Array, maxBytes: number): Uint8Array {
+  if (input.byteLength < 6) {
+    throw new Error('invalid zlib payload: shorter than header and checksum');
+  }
+  const cmf = input[0];
+  const flg = input[1];
+  if (
+    (cmf & 0x0f) !== 8 ||
+    cmf >> 4 > 7 ||
+    ((cmf << 8) | flg) % 31 !== 0 ||
+    (flg & 0x20) !== 0
+  ) {
+    throw new Error('invalid zlib header');
+  }
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  let adlerA = 1;
+  let adlerB = 0;
+
+  const stream = new Unzlib((chunk) => {
+    totalBytes += chunk.byteLength;
+    if (totalBytes > maxBytes) {
+      throw new RangeError(
+        `decompressed event frame exceeds maxDecompressedBytes (${maxBytes})`,
+      );
+    }
+    for (let index = 0; index < chunk.byteLength; index += 1) {
+      adlerA = (adlerA + chunk[index]) % ADLER32_MOD;
+      adlerB = (adlerB + adlerA) % ADLER32_MOD;
+    }
+    chunks.push(chunk);
+  });
+
+  // Hold back the final 4-byte Adler-32 trailer so Unzlib.push(..., true)
+  // always receives the trailer in the final chunk.
+  const bodyLength = input.byteLength - 4;
+  for (
+    let offset = 0;
+    offset < bodyLength;
+    offset += DECOMPRESS_INPUT_CHUNK_BYTES
+  ) {
+    const end = Math.min(offset + DECOMPRESS_INPUT_CHUNK_BYTES, bodyLength);
+    stream.push(input.subarray(offset, end), false);
+  }
+  stream.push(input.subarray(bodyLength), true);
+
+  const expectedChecksum = new DataView(
+    input.buffer,
+    input.byteOffset + bodyLength,
+    4,
+  ).getUint32(0, false);
+  const actualChecksum = ((adlerB << 16) | adlerA) >>> 0;
+  if (actualChecksum !== expectedChecksum) {
+    throw new Error('zlib checksum mismatch');
+  }
+
+  if (chunks.length === 1) return chunks[0];
+  const output = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    output.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return output;
 }
 
 function maybeCompressPayload(

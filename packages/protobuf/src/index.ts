@@ -1,10 +1,4 @@
 export {
-  createEventBatcher,
-  type EventBatchMeta,
-  type EventBatcher,
-  type EventBatcherOptions,
-} from './batcher';
-export {
   decodeEventBatch,
   encodeEventBatch,
   PROTOBUF_BATCH_VERSION,
@@ -13,11 +7,13 @@ export {
 } from './codec';
 export {
   decodeEventFrame,
+  DEFAULT_MAX_DECOMPRESSED_BYTES,
   encodeEventFrame,
   inspectEventFrame,
   RRWEB_EVENT_FRAME_HEADER_BYTES,
   RRWEB_EVENT_FRAME_VERSION,
   type DecodedEventFrame,
+  type DecodeEventFrameOptions,
   type EventFrameInput,
   type FrameCompression,
   type InspectedEventFrame,

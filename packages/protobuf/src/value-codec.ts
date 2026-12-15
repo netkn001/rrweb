@@ -24,6 +24,18 @@ export function createValueEncodingContext(): ValueEncodingContext {
   };
 }
 
+export function rollbackValueEncodingContext(
+  context: ValueEncodingContext,
+  savedKeyCount: number,
+): void {
+  while (context.keys.length > savedKeyCount) {
+    const removed = context.keys.pop();
+    if (removed !== undefined) {
+      context.keyIndexes.delete(removed);
+    }
+  }
+}
+
 export function encodeValue(
   input: unknown,
   context: ValueEncodingContext,

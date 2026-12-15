@@ -19,15 +19,25 @@ const contracts = [
       'EventStreamEncoderOptions',
       'FrameCompression',
     ],
-    forbiddenTypes: ['decodeEventFrame', 'DecodedEventFrame'],
+    forbiddenTypes: [
+      'decodeEventFrame',
+      'DecodedEventFrame',
+      'DecodeEventFrameOptions',
+    ],
   },
   {
     subpath: 'decoder',
-    runtimeExports: ['decodeEventFrame', 'inspectEventFrame'],
-    typeExports: [
+    runtimeExports: [
+      'DEFAULT_MAX_DECOMPRESSED_BYTES',
       'decodeEventFrame',
       'inspectEventFrame',
+    ],
+    typeExports: [
+      'decodeEventFrame',
+      'DEFAULT_MAX_DECOMPRESSED_BYTES',
+      'inspectEventFrame',
       'DecodedEventFrame',
+      'DecodeEventFrameOptions',
       'InspectedEventFrame',
     ],
     forbiddenTypes: ['createEventStreamEncoder', 'EventStreamEncoderOptions'],
@@ -78,8 +88,10 @@ import {
 } from '@rrweb/protobuf/encoder';
 import {
   decodeEventFrame,
+  DEFAULT_MAX_DECOMPRESSED_BYTES,
   inspectEventFrame,
   type DecodedEventFrame,
+  type DecodeEventFrameOptions,
 } from '@rrweb/protobuf/decoder';
 // @ts-expect-error encoder must not expose decoder APIs
 import { decodeEventFrame as invalidDecoder } from '@rrweb/protobuf/encoder';
@@ -93,8 +105,14 @@ const options: EventStreamEncoderOptions = {
   emit() {},
 };
 createEventStreamEncoder(options);
+const decodeOptions: DecodeEventFrameOptions = {
+  maxDecompressedBytes: DEFAULT_MAX_DECOMPRESSED_BYTES,
+};
 const inspected = inspectEventFrame(new Uint8Array());
-const decoded: DecodedEventFrame = decodeEventFrame(new Uint8Array());
+const decoded: DecodedEventFrame = decodeEventFrame(
+  new Uint8Array(),
+  decodeOptions,
+);
 void [inspected, decoded, invalidDecoder, invalidEncoder];
 `;
   const esmConsumer = join(tempDirectory, 'consumer.mts');

@@ -2,6 +2,86 @@ syntax = "proto3";
 
 package rrweb.protobuf.v1;
 
+// Mirrors @rrweb/types EventType numeric values 1:1.
+enum EventType {
+  EVENT_TYPE_DOM_CONTENT_LOADED = 0;
+  EVENT_TYPE_LOAD = 1;
+  EVENT_TYPE_FULL_SNAPSHOT = 2;
+  EVENT_TYPE_INCREMENTAL_SNAPSHOT = 3;
+  EVENT_TYPE_META = 4;
+  EVENT_TYPE_CUSTOM = 5;
+  EVENT_TYPE_PLUGIN = 6;
+  EVENT_TYPE_ASSET = 7;
+  EVENT_TYPE_ANNOTATION = 8;
+}
+
+// Mirrors @rrweb/types NodeType numeric values 1:1.
+enum NodeType {
+  NODE_TYPE_DOCUMENT = 0;
+  NODE_TYPE_DOCUMENT_TYPE = 1;
+  NODE_TYPE_ELEMENT = 2;
+  NODE_TYPE_TEXT = 3;
+  NODE_TYPE_CDATA = 4;
+  NODE_TYPE_COMMENT = 5;
+}
+
+// Bitmask constants for SerializedNode.flags.
+enum NodeFlag {
+  NODE_FLAG_NONE = 0;
+  NODE_FLAG_SVG = 1;
+  NODE_FLAG_BLOCKED = 2;
+  NODE_FLAG_CUSTOM = 4;
+  NODE_FLAG_STYLE_TEXT = 8;
+  NODE_FLAG_SHADOW_HOST = 16;
+  NODE_FLAG_SHADOW = 32;
+}
+
+// Mirrors @rrweb/types IncrementalSource numeric values for pointer move streams.
+enum MouseMoveSource {
+  MOUSE_MOVE_SOURCE_UNSPECIFIED = 0;
+  MOUSE_MOVE_SOURCE_MOUSE_MOVE = 1;
+  MOUSE_MOVE_SOURCE_TOUCH_MOVE = 6;
+  MOUSE_MOVE_SOURCE_DRAG = 12;
+}
+
+// Mirrors @rrweb/types MouseInteractions numeric values 1:1.
+enum MouseInteractionType {
+  MOUSE_INTERACTION_MOUSE_UP = 0;
+  MOUSE_INTERACTION_MOUSE_DOWN = 1;
+  MOUSE_INTERACTION_CLICK = 2;
+  MOUSE_INTERACTION_CONTEXT_MENU = 3;
+  MOUSE_INTERACTION_DBL_CLICK = 4;
+  MOUSE_INTERACTION_FOCUS = 5;
+  MOUSE_INTERACTION_BLUR = 6;
+  MOUSE_INTERACTION_TOUCH_START = 7;
+  MOUSE_INTERACTION_TOUCH_MOVE_DEPARTED = 8;
+  MOUSE_INTERACTION_TOUCH_END = 9;
+  MOUSE_INTERACTION_TOUCH_CANCEL = 10;
+}
+
+// Mirrors @rrweb/types PointerTypes numeric values 1:1.
+enum PointerType {
+  POINTER_TYPE_MOUSE = 0;
+  POINTER_TYPE_PEN = 1;
+  POINTER_TYPE_TOUCH = 2;
+}
+
+// Mirrors @rrweb/types MediaInteractions numeric values 1:1.
+enum MediaInteractionType {
+  MEDIA_INTERACTION_PLAY = 0;
+  MEDIA_INTERACTION_PAUSE = 1;
+  MEDIA_INTERACTION_SEEKED = 2;
+  MEDIA_INTERACTION_VOLUME_CHANGE = 3;
+  MEDIA_INTERACTION_RATE_CHANGE = 4;
+}
+
+// Mirrors @rrweb/types CanvasContext numeric values 1:1.
+enum CanvasContextType {
+  CANVAS_CONTEXT_2D = 0;
+  CANVAS_CONTEXT_WEBGL = 1;
+  CANVAS_CONTEXT_WEBGL2 = 2;
+}
+
 // Ordered batch of rrweb events sharing a base timestamp and optional string
 // key interning table for generic fallback / plugin / custom Value payloads.
 message EventBatch {
@@ -14,7 +94,7 @@ message EventBatch {
 }
 
 message Event {
-  uint32 type = 1;
+  EventType event_type = 1;
   sint64 timestamp_delta_ms = 2;
   optional double delay = 3;
   oneof payload {
@@ -64,17 +144,11 @@ message FlatNodeTree {
   repeated SerializedNode nodes = 1;
 }
 
-// Node flags bitmask:
-// bit 0: isSVG
-// bit 1: needBlock
-// bit 2: isCustom
-// bit 3: isStyle
-// bit 4: isShadowHost
-// bit 5: isShadow
 message SerializedNode {
   sint32 id = 1;
-  uint32 type = 2;
+  NodeType node_type = 2;
   optional sint32 root_id = 3;
+  // Bitmask of NodeFlag values.
   uint32 flags = 4;
   uint32 child_count = 5;
   optional string compat_mode = 6;
@@ -123,6 +197,8 @@ message MutationAttribute {
     string string_value = 2;
     StyleObject style_object = 3;
     NullValue null_value = 4;
+    double number_value = 5;
+    bool boolean_value = 6;
   }
 }
 
@@ -164,7 +240,7 @@ message AddedNodeMutation {
 }
 
 message MouseMoveData {
-  uint32 source = 1;
+  MouseMoveSource source = 1;
   repeated MousePosition positions = 2;
 }
 
@@ -176,11 +252,11 @@ message MousePosition {
 }
 
 message MouseInteractionData {
-  uint32 interaction_type = 1;
+  MouseInteractionType interaction_type = 1;
   sint32 id = 2;
   optional double x = 3;
   optional double y = 4;
-  optional uint32 pointer_type = 5;
+  optional PointerType pointer_type = 5;
 }
 
 message ScrollData {
@@ -202,7 +278,7 @@ message InputData {
 }
 
 message MediaInteractionData {
-  uint32 interaction_type = 1;
+  MediaInteractionType interaction_type = 1;
   sint32 id = 2;
   optional double current_time = 3;
   optional double volume = 4;
@@ -237,6 +313,8 @@ message StyleSheetRuleData {
   repeated StyleSheetDeleteRule removes = 4;
   optional string replace = 5;
   optional string replace_sync = 6;
+  bool has_adds = 7;
+  bool has_removes = 8;
 }
 
 message StyleDeclarationSet {
@@ -310,7 +388,7 @@ message CanvasMutationCommand {
 
 message CanvasMutationData {
   sint32 id = 1;
-  uint32 canvas_context = 2;
+  CanvasContextType canvas_context = 2;
   bool batched = 3;
   repeated CanvasMutationCommand commands = 4;
 }
