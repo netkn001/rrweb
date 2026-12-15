@@ -464,6 +464,76 @@
   resolved "https://registry.yarnpkg.com/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz#75a2e8b51cb758a7553d6804a5932d7aace75c39"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
+"@bufbuild/buf-darwin-arm64@1.76.0":
+  version "1.76.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/buf-darwin-arm64/-/buf-darwin-arm64-1.76.0.tgz#85d6b4216d89706e1a1ac7385c1f8a20af48f3e0"
+  integrity sha512-brlBzF0pMqwyMFsp53X5Csyn/rJgbbj68rmhwxPtRQYR4JAgI4brVw8B2a1L+jxj/433e4xQSCIpw+cWEE7n6w==
+
+"@bufbuild/buf-darwin-x64@1.76.0":
+  version "1.76.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/buf-darwin-x64/-/buf-darwin-x64-1.76.0.tgz#9cfe701159cf11eb8db9369f39b78df982161557"
+  integrity sha512-ydyskIrzjo+hnqzC/nLobqKMlJH18mWpZB959CPHKm6jrnBkKqDuEVnz1/S5uv930MX/eawCr6KXqeLD57n1Mg==
+
+"@bufbuild/buf-linux-aarch64@1.76.0":
+  version "1.76.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/buf-linux-aarch64/-/buf-linux-aarch64-1.76.0.tgz#70752f7629c94b929e28d38cee92d2a99f1f1a3c"
+  integrity sha512-G+Qz/+fKdRAEW04Fgnh8sgam8yx1vQ3D50B0KL5yXP/nAwo19oBqHQGeZFbW+POlEpG0P9EMJ76Nt1Kwfu53Mw==
+
+"@bufbuild/buf-linux-armv7@1.76.0":
+  version "1.76.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/buf-linux-armv7/-/buf-linux-armv7-1.76.0.tgz#d69b3b6c2c456a0d837543b1bc8296116ac13d8a"
+  integrity sha512-9y5ny80CN7nPNd7e3Mgj9xqmGhXVtZ4Qjvf+/bgdbA/k/cWU56xHYNIp5t88qABTxupk1hdanwtIr75VCBxPnw==
+
+"@bufbuild/buf-linux-x64@1.76.0":
+  version "1.76.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/buf-linux-x64/-/buf-linux-x64-1.76.0.tgz#5dc3a89939423c63f46eeb3513a11e6363dcf00c"
+  integrity sha512-fXwFYldq++xZKn1tLOsHF8cq3OXecSCraaWnhJm8D7GJ6f85kZ6ibBuepA80tRb8bMZfyCBH+p3aSWHz5hOIwQ==
+
+"@bufbuild/buf-win32-arm64@1.76.0":
+  version "1.76.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/buf-win32-arm64/-/buf-win32-arm64-1.76.0.tgz#0772c672c04005582c2133ebb78f986a7fa7d3fd"
+  integrity sha512-dKe/3wtEZ8njRgLgsHBEMgEaWN0Vc9N7bGC25MiT8R9bzpYEUKwMK2wz8lljCUdcHoPPOa+2ZnOB5XsG6/qczQ==
+
+"@bufbuild/buf-win32-x64@1.76.0":
+  version "1.76.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/buf-win32-x64/-/buf-win32-x64-1.76.0.tgz#9df6faaa7d86ec8eb7978830022c368ce794f2fd"
+  integrity sha512-3VWgn8EkGaTOCMNo7eA/ZbHT4bRIDYbL0pAwdeUlv4gACu+eGLPMmoJZoBonWBQ7E529O/YtFZhXmzlNlrElTw==
+
+"@bufbuild/buf@^1.72.0":
+  version "1.76.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/buf/-/buf-1.76.0.tgz#6af1bfb13e956ff3657b5433f1babb258a862ff4"
+  integrity sha512-h0t2WASkOIRXFTBNbNYN1wCf9pTaaTjcm+0UC9HBSQ+5WizVFAb8BOHDX01Hh3q2EDtpX5TjZ9ENERU1N9btIg==
+  optionalDependencies:
+    "@bufbuild/buf-darwin-arm64" "1.76.0"
+    "@bufbuild/buf-darwin-x64" "1.76.0"
+    "@bufbuild/buf-linux-aarch64" "1.76.0"
+    "@bufbuild/buf-linux-armv7" "1.76.0"
+    "@bufbuild/buf-linux-x64" "1.76.0"
+    "@bufbuild/buf-win32-arm64" "1.76.0"
+    "@bufbuild/buf-win32-x64" "1.76.0"
+
+"@bufbuild/protobuf@2.17.0", "@bufbuild/protobuf@^2.14.0":
+  version "2.17.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/protobuf/-/protobuf-2.17.0.tgz#231e87fc12d859bf95166890e9cebd64ac362810"
+  integrity sha512-hcPkSz6D7MiTU/5VBBhK+kxaYDoOdQ6yJRFJ3kS8Nydp+VZXfg1vrpABKPNod8bXMufsVCmiUJVIKFzCzta4uw==
+
+"@bufbuild/protoc-gen-es@^2.14.0":
+  version "2.17.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/protoc-gen-es/-/protoc-gen-es-2.17.0.tgz#300e1e18c95722d357d225819a8867fe9dc50a1e"
+  integrity sha512-Uk8Hx145z76lDOEPhWChy53jtKITUnqG0vASuOiRybbZbBbx4oho9JDqt8QZsHemeTCNl6q4yy4Qpc2iV5outQ==
+  dependencies:
+    "@bufbuild/protobuf" "2.17.0"
+    "@bufbuild/protoplugin" "2.17.0"
+
+"@bufbuild/protoplugin@2.17.0":
+  version "2.17.0"
+  resolved "https://registry.yarnpkg.com/@bufbuild/protoplugin/-/protoplugin-2.17.0.tgz#a70f834374da38635f2ae265ecb16a1ff79c1b15"
+  integrity sha512-4ExU8AGygKkwIx3U8D5kyBOn9rcCM1qnj4wCP95RbP1CRe73QvVGHQ/lOp6IQiyvQMh9BGrYGht+ZDa8gwC2fg==
+  dependencies:
+    "@bufbuild/protobuf" "2.17.0"
+    "@typescript/vfs" "^1.6.2"
+    typescript "5.4.5"
+
 "@chakra-ui/accordion@2.3.1":
   version "2.3.1"
   resolved "https://registry.yarnpkg.com/@chakra-ui/accordion/-/accordion-2.3.1.tgz#a326509e286a5c4e8478de9bc2b4b05017039e6b"
@@ -3235,6 +3305,13 @@
     "@typescript-eslint/types" "7.12.0"
     eslint-visitor-keys "^3.4.3"
 
+"@typescript/vfs@^1.6.2":
+  version "1.6.6"
+  resolved "https://registry.yarnpkg.com/@typescript/vfs/-/vfs-1.6.6.tgz#e9240a13fb8bcb1af3e5ea5c4778d5171dec32cc"
+  integrity sha512-gXw0+tpchiQUjTcbnNIPnyLFIhbwJ7M1VaxLQ1vXhjQxtTBK3sdDLY1ih0jxCu1I5K3V0dDxq8CkVZtIMspC3A==
+  dependencies:
+    debug "^4.4.3"
+
 "@ungap/structured-clone@^1.2.0":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@ungap/structured-clone/-/structured-clone-1.2.0.tgz#756641adb587851b5ccb3e095daf27ae581c8406"
@@ -4533,7 +4610,7 @@ debug@4.3.4:
   dependencies:
     ms "2.1.2"
 
-debug@^4.4.1:
+debug@^4.4.1, debug@^4.4.3:
   version "4.4.3"
   resolved "https://registry.yarnpkg.com/debug/-/debug-4.4.3.tgz#c6ae432d9bd9662582fce08709b038c58e9e3d6a"
   integrity sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==
@@ -9774,7 +9851,7 @@ typescript@5.4.2:
   resolved "https://registry.yarnpkg.com/typescript/-/typescript-5.4.2.tgz#0ae9cebcfae970718474fe0da2c090cad6577372"
   integrity sha512-+2/g0Fds1ERlP6JsakQQDXjZdZMM+rqpamFZJEKh4kwTIn3iDkgKtby0CeNd5ATNZ4Ry1ax15TMx0W2V+miizQ==
 
-typescript@^5.0.3, typescript@^5.4.5:
+typescript@5.4.5, typescript@^5.0.3, typescript@^5.4.5:
   version "5.4.5"
   resolved "https://registry.yarnpkg.com/typescript/-/typescript-5.4.5.tgz#42ccef2c571fdbd0f6718b1d1f5e6e5ef006f611"
   integrity sha512-vcI4UpRgg81oIRUFwR0WSIHKt11nJ7SAVlYNIu+QpqeyXP+gpQJy/Z4+F0aGxSE4MqwjyXvW/TzgkLAx2AGHwQ==

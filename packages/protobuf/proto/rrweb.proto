@@ -1,0 +1,392 @@
+syntax = "proto3";
+
+package rrweb.protobuf.v1;
+
+// Ordered batch of rrweb events sharing a base timestamp and optional string
+// key interning table for generic fallback / plugin / custom Value payloads.
+message EventBatch {
+  uint32 version = 1;
+  string session_id = 2;
+  uint32 sequence = 3;
+  int64 base_timestamp = 4;
+  repeated string keys = 5;
+  repeated Event events = 6;
+}
+
+message Event {
+  uint32 type = 1;
+  sint64 timestamp_delta_ms = 2;
+  optional double delay = 3;
+  oneof payload {
+    // Compatibility fallback for unknown event types or non-standard shapes.
+    Value generic_data = 4;
+    EmptyData empty_data = 5;
+    MetaData meta_data = 6;
+    FullSnapshotData full_snapshot_data = 7;
+    MutationData mutation_data = 8;
+    MouseMoveData mouse_move_data = 9;
+    MouseInteractionData mouse_interaction_data = 10;
+    ScrollData scroll_data = 11;
+    ViewportResizeData viewport_resize_data = 12;
+    InputData input_data = 13;
+    MediaInteractionData media_interaction_data = 14;
+    StyleSheetRuleData style_sheet_rule_data = 15;
+    StyleDeclarationData style_declaration_data = 16;
+    AdoptedStyleSheetData adopted_style_sheet_data = 17;
+    FontData font_data = 18;
+    SelectionData selection_data = 19;
+    CustomElementData custom_element_data = 20;
+    CanvasMutationData canvas_mutation_data = 21;
+    AnnotationData annotation_data = 22;
+    CustomData custom_data = 23;
+    PluginData plugin_data = 24;
+    AssetData asset_data = 25;
+  }
+}
+
+message EmptyData {}
+
+message MetaData {
+  string href = 1;
+  double width = 2;
+  double height = 3;
+}
+
+message FullSnapshotData {
+  FlatNodeTree tree = 1;
+  double initial_offset_top = 2;
+  double initial_offset_left = 3;
+}
+
+// DOM nodes are stored in pre-order. child_count reconstructs the tree
+// iteratively so protobuf nesting never scales with DOM depth.
+message FlatNodeTree {
+  repeated SerializedNode nodes = 1;
+}
+
+// Node flags bitmask:
+// bit 0: isSVG
+// bit 1: needBlock
+// bit 2: isCustom
+// bit 3: isStyle
+// bit 4: isShadowHost
+// bit 5: isShadow
+message SerializedNode {
+  sint32 id = 1;
+  uint32 type = 2;
+  optional sint32 root_id = 3;
+  uint32 flags = 4;
+  uint32 child_count = 5;
+  optional string compat_mode = 6;
+  string name = 7;
+  string public_id = 8;
+  string system_id = 9;
+  string tag_name = 10;
+  repeated NodeAttribute attributes = 11;
+  string text_content = 12;
+}
+
+message NodeAttribute {
+  string name = 1;
+  oneof value {
+    string string_value = 2;
+    double number_value = 3;
+    bool boolean_value = 4;
+    NullValue null_value = 5;
+  }
+}
+
+message MutationData {
+  repeated TextMutation texts = 1;
+  repeated AttributeMutation attributes = 2;
+  repeated RemovedNodeMutation removes = 3;
+  repeated AddedNodeMutation adds = 4;
+  optional bool is_attach_iframe = 5;
+}
+
+message TextMutation {
+  sint32 id = 1;
+  oneof value {
+    string string_value = 2;
+    NullValue null_value = 3;
+  }
+}
+
+message AttributeMutation {
+  sint32 id = 1;
+  repeated MutationAttribute attributes = 2;
+}
+
+message MutationAttribute {
+  string name = 1;
+  oneof value {
+    string string_value = 2;
+    StyleObject style_object = 3;
+    NullValue null_value = 4;
+  }
+}
+
+message StyleObject {
+  repeated StyleProperty properties = 1;
+}
+
+message StyleProperty {
+  string name = 1;
+  oneof value {
+    string string_value = 2;
+    bool boolean_value = 3;
+    StyleValueWithPriority value_with_priority = 4;
+  }
+}
+
+message StyleValueWithPriority {
+  string value = 1;
+  string priority = 2;
+}
+
+message RemovedNodeMutation {
+  sint32 parent_id = 1;
+  sint32 id = 2;
+  optional bool is_shadow = 3;
+}
+
+message AddedNodeMutation {
+  sint32 parent_id = 1;
+  oneof previous {
+    sint32 previous_id = 2;
+    NullValue previous_id_null = 3;
+  }
+  oneof next {
+    sint32 next_id = 4;
+    NullValue next_id_null = 5;
+  }
+  FlatNodeTree tree = 6;
+}
+
+message MouseMoveData {
+  uint32 source = 1;
+  repeated MousePosition positions = 2;
+}
+
+message MousePosition {
+  double x = 1;
+  double y = 2;
+  sint32 id = 3;
+  sint32 time_offset = 4;
+}
+
+message MouseInteractionData {
+  uint32 interaction_type = 1;
+  sint32 id = 2;
+  optional double x = 3;
+  optional double y = 4;
+  optional uint32 pointer_type = 5;
+}
+
+message ScrollData {
+  sint32 id = 1;
+  double x = 2;
+  double y = 3;
+}
+
+message ViewportResizeData {
+  double width = 1;
+  double height = 2;
+}
+
+message InputData {
+  sint32 id = 1;
+  string text = 2;
+  bool is_checked = 3;
+  optional bool user_triggered = 4;
+}
+
+message MediaInteractionData {
+  uint32 interaction_type = 1;
+  sint32 id = 2;
+  optional double current_time = 3;
+  optional double volume = 4;
+  optional bool muted = 5;
+  optional bool loop = 6;
+  optional double playback_rate = 7;
+}
+
+message NestedRuleIndex {
+  repeated sint32 path = 1;
+}
+
+message StyleSheetAddRule {
+  string rule = 1;
+  oneof index {
+    sint32 flat_index = 2;
+    NestedRuleIndex nested_index = 3;
+  }
+}
+
+message StyleSheetDeleteRule {
+  oneof index {
+    sint32 flat_index = 1;
+    NestedRuleIndex nested_index = 2;
+  }
+}
+
+message StyleSheetRuleData {
+  optional sint32 id = 1;
+  optional sint32 style_id = 2;
+  repeated StyleSheetAddRule adds = 3;
+  repeated StyleSheetDeleteRule removes = 4;
+  optional string replace = 5;
+  optional string replace_sync = 6;
+}
+
+message StyleDeclarationSet {
+  string property = 1;
+  oneof value {
+    string string_value = 2;
+    NullValue null_value = 3;
+  }
+  optional string priority = 4;
+}
+
+message StyleDeclarationRemove {
+  string property = 1;
+}
+
+message StyleDeclarationData {
+  optional sint32 id = 1;
+  optional sint32 style_id = 2;
+  repeated sint32 index = 3;
+  optional StyleDeclarationSet set = 4;
+  optional StyleDeclarationRemove remove = 5;
+}
+
+message AdoptedStyleDefinition {
+  sint32 style_id = 1;
+  repeated StyleSheetAddRule rules = 2;
+}
+
+message AdoptedStyleSheetData {
+  sint32 id = 1;
+  bool has_styles = 2;
+  repeated AdoptedStyleDefinition styles = 3;
+  repeated sint32 style_ids = 4;
+}
+
+message FontDescriptors {
+  map<string, string> entries = 1;
+}
+
+message FontData {
+  string family = 1;
+  string font_source = 2;
+  bool buffer = 3;
+  optional FontDescriptors descriptors = 4;
+}
+
+message SelectionRange {
+  sint32 start = 1;
+  sint32 start_offset = 2;
+  sint32 end = 3;
+  sint32 end_offset = 4;
+}
+
+message SelectionData {
+  repeated SelectionRange ranges = 1;
+}
+
+message CustomElementDefine {
+  string name = 1;
+}
+
+message CustomElementData {
+  optional CustomElementDefine define = 1;
+}
+
+message CanvasMutationCommand {
+  string property = 1;
+  repeated Value args = 2;
+  optional bool setter = 3;
+}
+
+message CanvasMutationData {
+  sint32 id = 1;
+  uint32 canvas_context = 2;
+  bool batched = 3;
+  repeated CanvasMutationCommand commands = 4;
+}
+
+message CaptionAnnotation {
+  oneof text {
+    string string_value = 1;
+    NullValue null_value = 2;
+    bool bool_value = 3;
+  }
+}
+
+message TimelineMarkerAnnotation {
+  string text = 1;
+}
+
+message AnnotationData {
+  oneof kind {
+    CaptionAnnotation caption = 1;
+    TimelineMarkerAnnotation timeline_marker = 2;
+  }
+}
+
+message CustomData {
+  string tag = 1;
+  Value payload = 2;
+}
+
+message PluginData {
+  string plugin = 1;
+  Value payload = 2;
+}
+
+message AssetSuccess {
+  Value payload = 1;
+  optional double timestamp = 2;
+}
+
+message AssetFailure {
+  optional sint32 status = 1;
+  string message = 2;
+}
+
+message AssetData {
+  string url = 1;
+  oneof outcome {
+    AssetSuccess success = 2;
+    AssetFailure failed = 3;
+  }
+}
+
+message ObjectValue {
+  repeated Field fields = 1;
+}
+
+message Field {
+  uint32 key_index = 1;
+  Value value = 2;
+}
+
+message ListValue {
+  repeated Value values = 1;
+}
+
+enum NullValue {
+  NULL_VALUE_UNSPECIFIED = 0;
+}
+
+message Value {
+  oneof kind {
+    NullValue null_value = 1;
+    bool bool_value = 2;
+    sint64 integer_value = 3;
+    double double_value = 4;
+    string string_value = 5;
+    ObjectValue object_value = 6;
+    ListValue list_value = 7;
+  }
+}
